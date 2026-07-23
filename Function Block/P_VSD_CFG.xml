@@ -1,0 +1,127 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<project xmlns="http://www.plcopen.org/xml/tc6_0200">
+  <fileHeader companyName="" productName="Machine Expert Logic Builder" productVersion="V19.2.3.0" creationDateTime="2026-07-24T10:01:57.7577689" />
+  <contentHeader name="Untitled4" version="0.0.0.0" modificationDateTime="2026-07-22T14:38:10.8560453" author="XHQ">
+    <coordinateInfo>
+      <fbd>
+        <scaling x="1" y="1" />
+      </fbd>
+      <ld>
+        <scaling x="1" y="1" />
+      </ld>
+      <sfc>
+        <scaling x="1" y="1" />
+      </sfc>
+    </coordinateInfo>
+    <addData>
+      <data name="http://www.3s-software.com/plcopenxml/projectinformation" handleUnknown="implementation">
+        <ProjectInformation>
+          <property name="Author" type="string">XHQ</property>
+          <property name="Company" type="string" />
+          <property name="Description" type="string" />
+          <property name="Project" type="string">SS1011D-2025187_IOCEedit20260711</property>
+          <property name="Title" type="string">Untitled4</property>
+          <property name="Version" type="version">0.0.0.0</property>
+        </ProjectInformation>
+      </data>
+    </addData>
+  </contentHeader>
+  <types>
+    <dataTypes />
+    <pous>
+      <pou name="P_VSD_CFG" pouType="functionBlock">
+        <interface>
+          <inOutVars>
+            <variable name="P_VSD">
+              <type>
+                <derived name="P_VSD" />
+              </type>
+            </variable>
+            <variable name="Cfg">
+              <type>
+                <derived name="P_VSD_CFG_UDT" />
+              </type>
+            </variable>
+          </inOutVars>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">// -------------------------
+// Config
+// -------------------------
+P_VSD.Cfg_HasReverse := Cfg.Cfg_HasReverse;
+P_VSD.Cfg_BumplessEnable := Cfg.Cfg_BumplessEnable;
+
+P_VSD.Cfg_HasRunFdbk := Cfg.Cfg_HasRunFdbk;
+P_VSD.Cfg_UseRunFdbk := Cfg.Cfg_UseRunFdbk;
+P_VSD.Cfg_HasSpeedFdbk := Cfg.Cfg_HasSpeedFdbk;
+P_VSD.Cfg_UseSpeedFdbk := Cfg.Cfg_UseSpeedFdbk;
+P_VSD.Cfg_HasInpDatalink := Cfg.Cfg_HasInpDatalink;
+P_VSD.Cfg_HasOutDatalink := Cfg.Cfg_HasOutDatalink;
+
+P_VSD.Cfg_HasFailToStartAlm := Cfg.Cfg_HasFailToStartAlm;
+P_VSD.Cfg_HasFailToStopAlm := Cfg.Cfg_HasFailToStopAlm;
+P_VSD.Cfg_HasIntlkTripAlm := Cfg.Cfg_HasIntlkTripAlm;
+P_VSD.Cfg_HasDriveFaultAlm := Cfg.Cfg_HasDriveFaultAlm;
+P_VSD.Cfg_HasIOFaultAlm := Cfg.Cfg_HasIOFaultAlm;
+
+P_VSD.Cfg_FailToStartResetReqd := Cfg.Cfg_FailToStartResetReqd;
+P_VSD.Cfg_FailToStopResetReqd := Cfg.Cfg_FailToStopResetReqd;
+P_VSD.Cfg_IntlkTripResetReqd := Cfg.Cfg_IntlkTripResetReqd;
+P_VSD.Cfg_DriveFaultResetReqd := Cfg.Cfg_DriveFaultResetReqd;
+P_VSD.Cfg_IOFaultResetReqd := Cfg.Cfg_IOFaultResetReqd;
+
+P_VSD.Cfg_FailToStartT := Cfg.Cfg_FailToStartT;
+P_VSD.Cfg_FailToStopT := Cfg.Cfg_FailToStopT;
+
+P_VSD.Cfg_SpeedRef_BumpTol := Cfg.Cfg_SpeedRef_BumpTol;
+P_VSD.Cfg_DataLink_BumpTol := Cfg.Cfg_DataLink_BumpTol;
+
+P_VSD.Cfg_SpeedRef_MinEU := Cfg.Cfg_SpeedRef_MinEU;
+P_VSD.Cfg_SpeedRef_MaxEU := Cfg.Cfg_SpeedRef_MaxEU;
+P_VSD.Cfg_SpeedRef_MinRaw := Cfg.Cfg_SpeedRef_MinRaw;
+P_VSD.Cfg_SpeedRef_MaxRaw := Cfg.Cfg_SpeedRef_MaxRaw;
+
+P_VSD.Cfg_DataLink_MinEU := Cfg.Cfg_DataLink_MinEU;
+P_VSD.Cfg_DataLink_MaxEU := Cfg.Cfg_DataLink_MaxEU;
+P_VSD.Cfg_DataLink_MinRaw := Cfg.Cfg_DataLink_MinRaw;
+P_VSD.Cfg_DataLink_MaxRaw := Cfg.Cfg_DataLink_MaxRaw;
+
+P_VSD.Cfg_SpeedFdbkEUMin := Cfg.Cfg_SpeedFdbkEUMin;
+P_VSD.Cfg_SpeedFdbkEUMax := Cfg.Cfg_SpeedFdbkEUMax;
+P_VSD.Cfg_SpeedFdbkRawMin := Cfg.Cfg_SpeedFdbkRawMin;
+P_VSD.Cfg_SpeedFdbkRawMax := Cfg.Cfg_SpeedFdbkRawMax;
+
+P_VSD.Cfg_MinSpdRef:= Cfg.Cfg_MinSpdRef;
+P_VSD.Cfg_MaxSpdRef:= Cfg.Cfg_MaxSpdRef;
+// -------------------------
+// Setpoints
+// -------------------------
+P_VSD.PSet_SpeedRef := Cfg.PSet_SpeedRef;
+P_VSD.PSet_DataLink := Cfg.PSet_DataLink;
+
+P_VSD.OSet_SpeedRef := Cfg.OSet_SpeedRef;
+P_VSD.OSet_DataLink := Cfg.OSet_DataLink;</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>812c04cc-2e02-4096-981d-eec08c6c512c</ObjectId>
+          </data>
+        </addData>
+      </pou>
+    </pous>
+  </types>
+  <instances>
+    <configurations />
+  </instances>
+  <addData>
+    <data name="http://www.3s-software.com/plcopenxml/projectstructure" handleUnknown="discard">
+      <ProjectStructure>
+        <Folder Name="Function Blocks">
+          <Object Name="P_VSD_CFG" ObjectId="812c04cc-2e02-4096-981d-eec08c6c512c" />
+        </Folder>
+      </ProjectStructure>
+    </data>
+  </addData>
+</project>

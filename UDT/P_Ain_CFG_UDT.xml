@@ -1,0 +1,374 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<project xmlns="http://www.plcopen.org/xml/tc6_0200">
+  <fileHeader companyName="" productName="Machine Expert Logic Builder" productVersion="V19.2.3.0" creationDateTime="2026-07-24T10:02:38.8920461" />
+  <contentHeader name="Untitled4" version="0.0.0.0" modificationDateTime="2026-07-22T14:38:10.8560453" author="XHQ">
+    <coordinateInfo>
+      <fbd>
+        <scaling x="1" y="1" />
+      </fbd>
+      <ld>
+        <scaling x="1" y="1" />
+      </ld>
+      <sfc>
+        <scaling x="1" y="1" />
+      </sfc>
+    </coordinateInfo>
+    <addData>
+      <data name="http://www.3s-software.com/plcopenxml/projectinformation" handleUnknown="implementation">
+        <ProjectInformation>
+          <property name="Author" type="string">XHQ</property>
+          <property name="Company" type="string" />
+          <property name="Description" type="string" />
+          <property name="Project" type="string">SS1011D-2025187_IOCEedit20260711</property>
+          <property name="Title" type="string">Untitled4</property>
+          <property name="Version" type="version">0.0.0.0</property>
+        </ProjectInformation>
+      </data>
+    </addData>
+  </contentHeader>
+  <types>
+    <dataTypes>
+      <dataType name="P_Ain_CFG_UDT">
+        <baseType>
+          <struct>
+            <variable name="Cfg_InpRawMin">
+              <type>
+                <INT />
+              </type>
+              <initialValue>
+                <simpleValue value="4000" />
+              </initialValue>
+            </variable>
+            <variable name="Cfg_InpRawMax">
+              <type>
+                <INT />
+              </type>
+              <initialValue>
+                <simpleValue value="20000" />
+              </initialValue>
+            </variable>
+            <variable name="Cfg_PVEUMin">
+              <type>
+                <REAL />
+              </type>
+              <initialValue>
+                <simpleValue value="0.0" />
+              </initialValue>
+            </variable>
+            <variable name="Cfg_PVEUMax">
+              <type>
+                <REAL />
+              </type>
+              <initialValue>
+                <simpleValue value="100.0" />
+              </initialValue>
+            </variable>
+            <variable name="Cfg_FiltTC">
+              <type>
+                <REAL />
+              </type>
+              <initialValue>
+                <simpleValue value="0.0" />
+              </initialValue>
+            </variable>
+            <variable name="Cfg_FailLoLim">
+              <type>
+                <REAL />
+              </type>
+              <initialValue>
+                <simpleValue value="-1" />
+              </initialValue>
+            </variable>
+            <variable name="Cfg_FailHiLim">
+              <type>
+                <REAL />
+              </type>
+              <initialValue>
+                <simpleValue value="101.0" />
+              </initialValue>
+            </variable>
+            <variable name="Cfg_FailDB">
+              <type>
+                <REAL />
+              </type>
+              <initialValue>
+                <simpleValue value="1.0" />
+              </initialValue>
+            </variable>
+            <variable name="Cfg_FailGateDly">
+              <type>
+                <TIME />
+              </type>
+            </variable>
+            <variable name="Cfg_FailOnDly">
+              <type>
+                <TIME />
+              </type>
+            </variable>
+            <variable name="Cfg_FailOffDly">
+              <type>
+                <TIME />
+              </type>
+            </variable>
+            <variable name="Cfg_HasFailAlm">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Cfg_FailResetReqd">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Cfg_LoLoLim">
+              <type>
+                <REAL />
+              </type>
+              <initialValue>
+                <simpleValue value="0.0" />
+              </initialValue>
+            </variable>
+            <variable name="Cfg_LoLoDB">
+              <type>
+                <REAL />
+              </type>
+              <initialValue>
+                <simpleValue value="1.0" />
+              </initialValue>
+            </variable>
+            <variable name="Cfg_LoLoGateDly">
+              <type>
+                <TIME />
+              </type>
+            </variable>
+            <variable name="Cfg_LoLoOnDly">
+              <type>
+                <TIME />
+              </type>
+            </variable>
+            <variable name="Cfg_LoLoOffDly">
+              <type>
+                <TIME />
+              </type>
+            </variable>
+            <variable name="Cfg_HasLoLoAlm">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Cfg_LoLoResetReqd">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Cfg_LoLim">
+              <type>
+                <REAL />
+              </type>
+              <initialValue>
+                <simpleValue value="0.0" />
+              </initialValue>
+            </variable>
+            <variable name="Cfg_LoDB">
+              <type>
+                <REAL />
+              </type>
+              <initialValue>
+                <simpleValue value="1.0" />
+              </initialValue>
+            </variable>
+            <variable name="Cfg_LoGateDly">
+              <type>
+                <TIME />
+              </type>
+            </variable>
+            <variable name="Cfg_LoOnDly">
+              <type>
+                <TIME />
+              </type>
+            </variable>
+            <variable name="Cfg_LoOffDly">
+              <type>
+                <TIME />
+              </type>
+            </variable>
+            <variable name="Cfg_HasLoAlm">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Cfg_LoResetReqd">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Cfg_HiLim">
+              <type>
+                <REAL />
+              </type>
+              <initialValue>
+                <simpleValue value="100.0" />
+              </initialValue>
+            </variable>
+            <variable name="Cfg_HiDB">
+              <type>
+                <REAL />
+              </type>
+              <initialValue>
+                <simpleValue value="1.0" />
+              </initialValue>
+            </variable>
+            <variable name="Cfg_HiGateDly">
+              <type>
+                <TIME />
+              </type>
+            </variable>
+            <variable name="Cfg_HiOnDly">
+              <type>
+                <TIME />
+              </type>
+            </variable>
+            <variable name="Cfg_HiOffDly">
+              <type>
+                <TIME />
+              </type>
+            </variable>
+            <variable name="Cfg_HasHiAlm">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Cfg_HiResetReqd">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Cfg_HiHiLim">
+              <type>
+                <REAL />
+              </type>
+              <initialValue>
+                <simpleValue value="100.0" />
+              </initialValue>
+            </variable>
+            <variable name="Cfg_HiHiDB">
+              <type>
+                <REAL />
+              </type>
+              <initialValue>
+                <simpleValue value="1.0" />
+              </initialValue>
+            </variable>
+            <variable name="Cfg_HiHiGateDly">
+              <type>
+                <TIME />
+              </type>
+            </variable>
+            <variable name="Cfg_HiHiOnDly">
+              <type>
+                <TIME />
+              </type>
+            </variable>
+            <variable name="Cfg_HiHiOffDly">
+              <type>
+                <TIME />
+              </type>
+            </variable>
+            <variable name="Cfg_HasHiHiAlm">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Cfg_HiHiResetReqd">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Cfg_CtrlLoLoLim">
+              <type>
+                <REAL />
+              </type>
+              <initialValue>
+                <simpleValue value="0.0" />
+              </initialValue>
+            </variable>
+            <variable name="Cfg_CtrlLoLoDB">
+              <type>
+                <REAL />
+              </type>
+              <initialValue>
+                <simpleValue value="1.0" />
+              </initialValue>
+            </variable>
+            <variable name="Cfg_CtrlLoLim">
+              <type>
+                <REAL />
+              </type>
+              <initialValue>
+                <simpleValue value="0.0" />
+              </initialValue>
+            </variable>
+            <variable name="Cfg_CtrlLoDB">
+              <type>
+                <REAL />
+              </type>
+              <initialValue>
+                <simpleValue value="1.0" />
+              </initialValue>
+            </variable>
+            <variable name="Cfg_CtrlHiLim">
+              <type>
+                <REAL />
+              </type>
+              <initialValue>
+                <simpleValue value="100.0" />
+              </initialValue>
+            </variable>
+            <variable name="Cfg_CtrlHiDB">
+              <type>
+                <REAL />
+              </type>
+              <initialValue>
+                <simpleValue value="1.0" />
+              </initialValue>
+            </variable>
+            <variable name="Cfg_CtrlHiHiLim">
+              <type>
+                <REAL />
+              </type>
+              <initialValue>
+                <simpleValue value="100.0" />
+              </initialValue>
+            </variable>
+            <variable name="Cfg_CtrlHiHiDB">
+              <type>
+                <REAL />
+              </type>
+              <initialValue>
+                <simpleValue value="1.0" />
+              </initialValue>
+            </variable>
+          </struct>
+        </baseType>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>e97fd7a4-13ae-4b30-88bd-2458c2431b96</ObjectId>
+          </data>
+        </addData>
+      </dataType>
+    </dataTypes>
+    <pous />
+  </types>
+  <instances>
+    <configurations />
+  </instances>
+  <addData>
+    <data name="http://www.3s-software.com/plcopenxml/projectstructure" handleUnknown="discard">
+      <ProjectStructure>
+        <Folder Name="UDT">
+          <Object Name="P_Ain_CFG_UDT" ObjectId="e97fd7a4-13ae-4b30-88bd-2458c2431b96" />
+        </Folder>
+      </ProjectStructure>
+    </data>
+  </addData>
+</project>

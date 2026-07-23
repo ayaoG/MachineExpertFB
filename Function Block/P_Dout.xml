@@ -1,0 +1,1338 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<project xmlns="http://www.plcopen.org/xml/tc6_0200">
+  <fileHeader companyName="" productName="Machine Expert Logic Builder" productVersion="V19.2.3.0" creationDateTime="2026-07-24T10:01:38.5901673" />
+  <contentHeader name="Untitled4" version="0.0.0.0" modificationDateTime="2026-07-22T14:38:10.8560453" author="XHQ">
+    <coordinateInfo>
+      <fbd>
+        <scaling x="1" y="1" />
+      </fbd>
+      <ld>
+        <scaling x="1" y="1" />
+      </ld>
+      <sfc>
+        <scaling x="1" y="1" />
+      </sfc>
+    </coordinateInfo>
+    <addData>
+      <data name="http://www.3s-software.com/plcopenxml/projectinformation" handleUnknown="implementation">
+        <ProjectInformation>
+          <property name="Author" type="string">XHQ</property>
+          <property name="Company" type="string" />
+          <property name="Description" type="string" />
+          <property name="Project" type="string">SS1011D-2025187_IOCEedit20260711</property>
+          <property name="Title" type="string">Untitled4</property>
+          <property name="Version" type="version">0.0.0.0</property>
+        </ProjectInformation>
+      </data>
+    </addData>
+  </contentHeader>
+  <types>
+    <dataTypes />
+    <pous>
+      <pou name="P_Dout" pouType="functionBlock">
+        <interface>
+          <inputVars>
+            <variable name="Cmd_Prog">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="TRUE" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> --- Mode ---</xhtml>
+              </documentation>
+            </variable>
+            <variable name="Cmd_Oper">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Inp_Sim">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> --- Simulation ---</xhtml>
+              </documentation>
+            </variable>
+            <variable name="Inp_OnFdbk">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> --- Feedbacks ---</xhtml>
+              </documentation>
+            </variable>
+            <variable name="Inp_OffFdbk">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Inp_CommsFault">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Inp_Hand">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Inp_Reset">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Inp_PermOK">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="TRUE" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> --- Permissive / Interlock ---</xhtml>
+              </documentation>
+            </variable>
+            <variable name="Inp_IntlkOK">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="TRUE" />
+              </initialValue>
+            </variable>
+            <variable name="PCmd_On">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> --- Program commands ---</xhtml>
+              </documentation>
+            </variable>
+            <variable name="PCmd_Off">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="PCmd_OnPulse">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="PCmd_OffPulse">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="PCmd_ContPulse">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="PCmd_Reset">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="OCmd_On">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> --- Operator commands ---</xhtml>
+              </documentation>
+            </variable>
+            <variable name="OCmd_Off">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="OCmd_OnPulse">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="OCmd_OffPulse">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="OCmd_ContPulse">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="OCmd_Reset">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Cfg_HasPulse">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> --- Configuration: features ---</xhtml>
+              </documentation>
+            </variable>
+            <variable name="Cfg_CompletePulse">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Single pulse completes before new cmd accepted</xhtml>
+              </documentation>
+            </variable>
+            <variable name="Cfg_HasOnFdbk">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Cfg_HasOffFdbk">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Cfg_UseOnFdbk">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Cfg_UseOffFdbk">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Cfg_FdbkFail">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Cfg_ShedOnFail">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="TRUE" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Fail latches Nrdy_Fail (shed output)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="Cfg_ShedOnIOFault">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="TRUE" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> IOFault latches Nrdy_IOFault (shed output)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="Cfg_HasOnFailAlm">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="TRUE" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> --- Configuration: alarms ---</xhtml>
+              </documentation>
+            </variable>
+            <variable name="Cfg_HasOffFailAlm">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="TRUE" />
+              </initialValue>
+            </variable>
+            <variable name="Cfg_HasIOFaultAlm">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="TRUE" />
+              </initialValue>
+            </variable>
+            <variable name="Cfg_HasIntlkTripAlm">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Cfg_OnFailResetReqd">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="TRUE" />
+              </initialValue>
+            </variable>
+            <variable name="Cfg_OffFailResetReqd">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="TRUE" />
+              </initialValue>
+            </variable>
+            <variable name="Cfg_IOFaultResetReqd">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="TRUE" />
+              </initialValue>
+            </variable>
+            <variable name="Cfg_IntlkTripResetReqd">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Cfg_OnDelayT">
+              <type>
+                <TIME />
+              </type>
+              <initialValue>
+                <simpleValue value="TIME#0ms" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> --- Configuration: timing ---</xhtml>
+              </documentation>
+            </variable>
+            <variable name="Cfg_OffDelayT">
+              <type>
+                <TIME />
+              </type>
+              <initialValue>
+                <simpleValue value="TIME#0ms" />
+              </initialValue>
+            </variable>
+            <variable name="Cfg_OnPulseT">
+              <type>
+                <TIME />
+              </type>
+              <initialValue>
+                <simpleValue value="TIME#1s0ms" />
+              </initialValue>
+            </variable>
+            <variable name="Cfg_OffPulseT">
+              <type>
+                <TIME />
+              </type>
+              <initialValue>
+                <simpleValue value="TIME#1s0ms" />
+              </initialValue>
+            </variable>
+            <variable name="Cfg_OnFailT">
+              <type>
+                <TIME />
+              </type>
+              <initialValue>
+                <simpleValue value="TIME#10s0ms" />
+              </initialValue>
+            </variable>
+            <variable name="Cfg_OffFailT">
+              <type>
+                <TIME />
+              </type>
+              <initialValue>
+                <simpleValue value="TIME#10s0ms" />
+              </initialValue>
+            </variable>
+          </inputVars>
+          <outputVars>
+            <variable name="Out">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> --- Output to field ---</xhtml>
+              </documentation>
+            </variable>
+            <variable name="Val_Cmd">
+              <type>
+                <DINT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> 0=None, 1=Off, 2=On, 3=OffPulse, 4=OnPulse, 5=ContPulse</xhtml>
+              </documentation>
+            </variable>
+            <variable name="Val_Fdbk">
+              <type>
+                <DINT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> 0=Transition, 1=Off, 2=On, 3=Invalid</xhtml>
+              </documentation>
+            </variable>
+            <variable name="Val_Sts">
+              <type>
+                <DINT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> 0=Off, 1=On, 2=PulseOff, 3=PulseOn, 4=PulseCont, 5=TurningOn, 6=TurningOff</xhtml>
+              </documentation>
+            </variable>
+            <variable name="Val_State">
+              <type>
+                <DINT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Raw state machine number (debug)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="Val_Fault">
+              <type>
+                <DINT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> 0=None, 16=OnFail/OffFail, 32=IOFault, 34=CfgErr</xhtml>
+              </documentation>
+            </variable>
+            <variable name="Val_Notify">
+              <type>
+                <DINT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Alarm bitmask</xhtml>
+              </documentation>
+            </variable>
+            <variable name="Sts_Prog">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> --- Mode status ---</xhtml>
+              </documentation>
+            </variable>
+            <variable name="Sts_Oper">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Sts_Out">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> State machine says output is on</xhtml>
+              </documentation>
+            </variable>
+            <variable name="Sts_FdbkOn">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Feedback confirms device is on</xhtml>
+              </documentation>
+            </variable>
+            <variable name="Sts_FdbkOff">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Feedback confirms device is off</xhtml>
+              </documentation>
+            </variable>
+            <variable name="Sts_FdbkFail">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Feedback is invalid</xhtml>
+              </documentation>
+            </variable>
+            <variable name="Sts_Pulsing">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Pulse output active</xhtml>
+              </documentation>
+            </variable>
+            <variable name="Sts_Available">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Available for control</xhtml>
+              </documentation>
+            </variable>
+            <variable name="Sts_NotRdy">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Combined not-ready / inhibit</xhtml>
+              </documentation>
+            </variable>
+            <variable name="Sts_Hand">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Hand/local mode active</xhtml>
+              </documentation>
+            </variable>
+            <variable name="Nrdy_CfgErr">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Config error not-ready</xhtml>
+              </documentation>
+            </variable>
+            <variable name="Nrdy_Fail">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Latched not-ready on feedback fail</xhtml>
+              </documentation>
+            </variable>
+            <variable name="Nrdy_Intlk">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Live interlock not-ready</xhtml>
+              </documentation>
+            </variable>
+            <variable name="Nrdy_IOFault">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Latched not-ready on IO fault</xhtml>
+              </documentation>
+            </variable>
+            <variable name="Nrdy_Perm">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Live permissive not-ready</xhtml>
+              </documentation>
+            </variable>
+            <variable name="Sts_OnFail">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> --- Fault status ---</xhtml>
+              </documentation>
+            </variable>
+            <variable name="Sts_OffFail">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Sts_IOFault">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Sts_IntlkTrip">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Alm_OnFail">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> --- Alarms (latched) ---</xhtml>
+              </documentation>
+            </variable>
+            <variable name="Alm_OffFail">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Alm_IOFault">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Alm_IntlkTrip">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Sts_RdyReset">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> --- Reset ---</xhtml>
+              </documentation>
+            </variable>
+          </outputVars>
+          <localVars>
+            <variable name="Wrk_ModeProg">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> --- Mode ---</xhtml>
+              </documentation>
+            </variable>
+            <variable name="Wrk_PrevModeProg">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Wrk_ModeChange">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Wrk_SrcCmdOn">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> --- Source commands ---</xhtml>
+              </documentation>
+            </variable>
+            <variable name="Wrk_SrcCmdOff">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Wrk_SrcCmdOnPulse">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Wrk_SrcCmdOffPulse">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Wrk_SrcCmdContPulse">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Wrk_SrcCmdReset">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Wrk_CmdOn">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> --- Working commands ---</xhtml>
+              </documentation>
+            </variable>
+            <variable name="Wrk_CmdOff">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Wrk_CmdReset">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Wrk_PrevOnPulse">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> --- Pulse edge detection ---</xhtml>
+              </documentation>
+            </variable>
+            <variable name="Wrk_PrevOffPulse">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Wrk_OnPulseEdge">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Wrk_OffPulseEdge">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Wrk_PulseActive">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> --- Pulse state ---</xhtml>
+              </documentation>
+            </variable>
+            <variable name="Wrk_PulseOut">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Wrk_ContPulse">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Wrk_ResetAlm">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> --- Reset ---</xhtml>
+              </documentation>
+            </variable>
+            <variable name="Wrk_HandMode">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> --- Working flags ---</xhtml>
+              </documentation>
+            </variable>
+            <variable name="Wrk_OnDemand">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Wrk_Trip">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Wrk_NotRdy">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Wrk_ConfigError">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Wrk_PermOK">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Wrk_OnFb">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Wrk_OffFb">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Wrk_OnFailCond">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Wrk_OffFailCond">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Wrk_IOFaultCond">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Wrk_IntlkTripCond">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Wrk_State">
+              <type>
+                <DINT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Internal state machine</xhtml>
+              </documentation>
+            </variable>
+            <variable name="tOnDelay">
+              <type>
+                <derived name="TON" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> --- Timers ---</xhtml>
+              </documentation>
+            </variable>
+            <variable name="tOffDelay">
+              <type>
+                <derived name="TON" />
+              </type>
+            </variable>
+            <variable name="tOnPulse">
+              <type>
+                <derived name="TON" />
+              </type>
+            </variable>
+            <variable name="tOffPulse">
+              <type>
+                <derived name="TON" />
+              </type>
+            </variable>
+            <variable name="tOnFail">
+              <type>
+                <derived name="TON" />
+              </type>
+            </variable>
+            <variable name="tOffFail">
+              <type>
+                <derived name="TON" />
+              </type>
+            </variable>
+          </localVars>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">// ================================================
+// Mode selection
+// ================================================
+IF Cmd_Oper THEN
+    Wrk_ModeProg := FALSE;
+ELSIF Cmd_Prog THEN
+    Wrk_ModeProg := TRUE;
+END_IF;
+
+Wrk_ModeChange := Wrk_ModeProg XOR Wrk_PrevModeProg;
+Wrk_PrevModeProg := Wrk_ModeProg;
+
+Sts_Prog := Wrk_ModeProg;
+Sts_Oper := NOT Wrk_ModeProg;
+
+
+// ================================================
+// Source select (based on active mode)
+// ================================================
+IF Wrk_ModeProg THEN
+    Wrk_SrcCmdOn        := PCmd_On;
+    Wrk_SrcCmdOff       := PCmd_Off;
+    Wrk_SrcCmdOnPulse   := PCmd_OnPulse;
+    Wrk_SrcCmdOffPulse  := PCmd_OffPulse;
+    Wrk_SrcCmdContPulse := PCmd_ContPulse;
+    Wrk_SrcCmdReset     := PCmd_Reset;
+ELSE
+    Wrk_SrcCmdOn        := OCmd_On;
+    Wrk_SrcCmdOff       := OCmd_Off;
+    Wrk_SrcCmdOnPulse   := OCmd_OnPulse;
+    Wrk_SrcCmdOffPulse  := OCmd_OffPulse;
+    Wrk_SrcCmdContPulse := OCmd_ContPulse;
+    Wrk_SrcCmdReset     := OCmd_Reset;
+END_IF;
+
+Wrk_CmdOn    := Wrk_SrcCmdOn;
+Wrk_CmdOff   := Wrk_SrcCmdOff;
+Wrk_CmdReset := Wrk_SrcCmdReset;
+
+
+// ================================================
+// Reset (level OR — same as PlantPAx / P_VSD)
+// ================================================
+Wrk_ResetAlm := Inp_Reset OR PCmd_Reset OR OCmd_Reset;
+
+
+// ================================================
+// Pulse edge detection
+// ================================================
+Wrk_OnPulseEdge  := Wrk_SrcCmdOnPulse  AND NOT Wrk_PrevOnPulse;
+Wrk_PrevOnPulse  := Wrk_SrcCmdOnPulse;
+
+Wrk_OffPulseEdge := Wrk_SrcCmdOffPulse AND NOT Wrk_PrevOffPulse;
+Wrk_PrevOffPulse := Wrk_SrcCmdOffPulse;
+
+
+// ================================================
+// Config error
+// ================================================
+Wrk_ConfigError :=
+    (Cfg_UseOnFdbk AND NOT Cfg_HasOnFdbk)
+    OR (Cfg_UseOffFdbk AND NOT Cfg_HasOffFdbk);
+
+Nrdy_CfgErr := Wrk_ConfigError;
+
+
+// ================================================
+// Hand mode
+// ================================================
+Wrk_HandMode := Inp_Hand;
+Sts_Hand := Inp_Hand;
+
+
+// ================================================
+// Permissive
+// ================================================
+Wrk_PermOK := Inp_PermOK;
+
+
+// ================================================
+// Feedback resolution
+// ================================================
+IF Inp_Sim OR (NOT Cfg_UseOnFdbk AND NOT Cfg_UseOffFdbk) THEN
+    Wrk_OnFb  := Sts_Out;
+    Wrk_OffFb := NOT Sts_Out;
+ELSE
+    IF Cfg_UseOnFdbk THEN
+        Wrk_OnFb := Inp_OnFdbk;
+    ELSIF Cfg_UseOffFdbk THEN
+        Wrk_OnFb := NOT Inp_OffFdbk;
+    ELSE
+        Wrk_OnFb := FALSE;
+    END_IF;
+
+    IF Cfg_UseOffFdbk THEN
+        Wrk_OffFb := Inp_OffFdbk;
+    ELSIF Cfg_UseOnFdbk THEN
+        Wrk_OffFb := NOT Inp_OnFdbk;
+    ELSE
+        Wrk_OffFb := FALSE;
+    END_IF;
+END_IF;
+
+
+// ================================================
+// Val_Fdbk enumeration
+// 0=Transition, 1=Off, 2=On, 3=Invalid
+// ================================================
+IF (NOT Wrk_OnFb) AND Wrk_OffFb THEN
+    Val_Fdbk := 1;
+ELSIF Wrk_OnFb AND (NOT Wrk_OffFb) THEN
+    Val_Fdbk := 2;
+ELSIF Wrk_OnFb AND Wrk_OffFb THEN
+    IF Cfg_FdbkFail THEN
+        Val_Fdbk := 3;
+    ELSE
+        Val_Fdbk := 0;
+    END_IF;
+ELSE
+    IF Cfg_FdbkFail THEN
+        Val_Fdbk := 0;
+    ELSE
+        Val_Fdbk := 3;
+    END_IF;
+END_IF;
+
+
+// ================================================
+// Feedback status outputs
+// ================================================
+Sts_FdbkOn   := Wrk_OnFb AND NOT Wrk_OffFb;
+Sts_FdbkOff  := (NOT Wrk_OnFb) AND Wrk_OffFb;
+Sts_FdbkFail := (Val_Fdbk = 3);
+
+
+// ================================================
+// IO fault condition
+// ================================================
+Wrk_IOFaultCond := Inp_CommsFault AND NOT Inp_Sim;
+Sts_IOFault := Wrk_IOFaultCond;
+
+
+// ================================================
+// Interlock trip condition
+// ================================================
+Wrk_IntlkTripCond := (NOT Inp_IntlkOK) AND Sts_Out;
+Sts_IntlkTrip := Wrk_IntlkTripCond;
+
+
+// ================================================
+// Latched not-ready flags
+// Cfg_ShedOnFail controls whether fail latches Nrdy_Fail
+// Cfg_ShedOnIOFault controls whether IOFault latches Nrdy_IOFault
+// ================================================
+IF Wrk_ResetAlm THEN
+    Nrdy_Fail := FALSE;
+    IF NOT Wrk_IOFaultCond THEN
+        Nrdy_IOFault := FALSE;
+    END_IF;
+ELSE
+    IF Sts_OnFail AND Cfg_ShedOnFail THEN
+        Nrdy_Fail := TRUE;
+    END_IF;
+    IF Wrk_IOFaultCond AND Cfg_ShedOnIOFault THEN
+        Nrdy_IOFault := TRUE;
+    END_IF;
+END_IF;
+
+
+// ================================================
+// Live not-ready outputs
+// ================================================
+Nrdy_Intlk := NOT Inp_IntlkOK;
+Nrdy_Perm  := NOT Wrk_PermOK AND NOT Sts_Out;
+
+
+// ================================================
+// Combined not-ready
+// Wrk_NotRdy = live conditions
+// Sts_NotRdy = live + latched
+// ================================================
+Wrk_NotRdy :=
+    Wrk_ConfigError
+    OR (NOT Wrk_PermOK)
+    OR (NOT Inp_IntlkOK)
+    OR Wrk_HandMode
+    OR Wrk_IOFaultCond;
+
+Sts_NotRdy := Wrk_NotRdy OR Nrdy_Fail OR Nrdy_IOFault;
+
+
+// ================================================
+// Available
+// ================================================
+Sts_Available :=
+    Sts_Prog
+    AND NOT Wrk_ConfigError
+    AND NOT Nrdy_Fail
+    AND NOT Nrdy_IOFault
+    AND Inp_IntlkOK
+    AND Wrk_PermOK
+    AND NOT Wrk_HandMode;
+
+
+// ================================================
+// Pulse timers
+// ================================================
+tOnPulse(IN := Wrk_PulseActive AND Wrk_PulseOut,
+         PT := Cfg_OnPulseT);
+
+tOffPulse(IN := Wrk_PulseActive AND NOT Wrk_PulseOut,
+          PT := Cfg_OffPulseT);
+
+
+// ================================================
+// Pulse state machine
+// Cfg_CompletePulse: if TRUE, single pulse must complete
+// before a new command is accepted
+// ================================================
+IF NOT Cfg_HasPulse OR Sts_NotRdy THEN
+    Wrk_PulseActive := FALSE;
+    Wrk_PulseOut := FALSE;
+    Wrk_ContPulse := FALSE;
+ELSE
+    // Any on/off command cancels pulse (unless CompletePulse and mid-single-pulse)
+    IF Wrk_CmdOn OR Wrk_CmdOff THEN
+        IF NOT (Cfg_CompletePulse AND Wrk_PulseActive AND NOT Wrk_ContPulse) THEN
+            Wrk_PulseActive := FALSE;
+            Wrk_PulseOut := FALSE;
+            Wrk_ContPulse := FALSE;
+        END_IF;
+    END_IF;
+
+    // Start on-pulse
+    IF Wrk_OnPulseEdge AND NOT Wrk_PulseActive AND Wrk_PermOK THEN
+        Wrk_PulseActive := TRUE;
+        Wrk_PulseOut := TRUE;
+        Wrk_ContPulse := FALSE;
+    END_IF;
+
+    // Start off-pulse
+    IF Wrk_OffPulseEdge AND NOT Wrk_PulseActive AND Wrk_PermOK THEN
+        Wrk_PulseActive := TRUE;
+        Wrk_PulseOut := FALSE;
+        Wrk_ContPulse := FALSE;
+    END_IF;
+
+    // Continuous pulse
+    IF Wrk_SrcCmdContPulse AND NOT Wrk_ContPulse AND NOT Wrk_PulseActive AND Wrk_PermOK THEN
+        Wrk_ContPulse := TRUE;
+        Wrk_PulseActive := TRUE;
+        Wrk_PulseOut := TRUE;
+    END_IF;
+
+    // Pulse cycling
+    IF Wrk_PulseActive THEN
+        IF Wrk_PulseOut AND tOnPulse.Q THEN
+            Wrk_PulseOut := FALSE;
+            IF NOT Wrk_ContPulse THEN
+                Wrk_PulseActive := FALSE;
+            END_IF;
+        ELSIF NOT Wrk_PulseOut AND tOffPulse.Q THEN
+            Wrk_PulseOut := TRUE;
+            IF NOT Wrk_ContPulse THEN
+                Wrk_PulseActive := FALSE;
+            END_IF;
+        END_IF;
+    END_IF;
+
+    // Stop continuous pulse when command drops
+    IF Wrk_ContPulse AND NOT Wrk_SrcCmdContPulse THEN
+        IF Cfg_CompletePulse THEN
+            // Let current cycle finish, but stop repeating
+            Wrk_ContPulse := FALSE;
+        ELSE
+            Wrk_ContPulse := FALSE;
+            Wrk_PulseActive := FALSE;
+            Wrk_PulseOut := FALSE;
+        END_IF;
+    END_IF;
+END_IF;
+
+Sts_Pulsing := Wrk_PulseActive;
+
+
+// ================================================
+// On/Off delay timers
+// ================================================
+tOnDelay(IN := Wrk_CmdOn AND NOT Wrk_CmdOff AND NOT Sts_NotRdy AND NOT Wrk_HandMode
+             AND NOT Wrk_PulseActive,
+         PT := Cfg_OnDelayT);
+
+tOffDelay(IN := (Wrk_CmdOff OR NOT Wrk_CmdOn OR Sts_NotRdy) AND Sts_Out
+              AND NOT Wrk_HandMode AND NOT Wrk_PulseActive,
+          PT := Cfg_OffDelayT);
+
+
+// ================================================
+// Sts_Out determination (from state machine, NOT feedback)
+// Hand mode: follows feedback
+// ================================================
+IF Wrk_HandMode THEN
+    IF Val_Fdbk = 2 AND NOT Sts_NotRdy THEN
+        Sts_Out := TRUE;
+    ELSE
+        Sts_Out := FALSE;
+    END_IF;
+
+ELSIF Sts_NotRdy THEN
+    Sts_Out := FALSE;
+
+ELSIF Wrk_PulseActive THEN
+    Sts_Out := Wrk_PulseOut;
+
+ELSIF Wrk_CmdOn AND NOT Wrk_CmdOff THEN
+    IF Cfg_OnDelayT = T#0S THEN
+        Sts_Out := TRUE;
+    ELSE
+        Sts_Out := tOnDelay.Q;
+    END_IF;
+
+ELSIF Wrk_CmdOff OR NOT Wrk_CmdOn THEN
+    IF Cfg_OffDelayT = T#0S THEN
+        Sts_Out := FALSE;
+    ELSIF tOffDelay.Q THEN
+        Sts_Out := FALSE;
+    END_IF;
+END_IF;
+
+
+// ================================================
+// Internal state machine number (for Val_State debug)
+// 0=Off, 1=On, 2=OnDelay, 3=OffDelay,
+// 4=PulseOnDelay, 5=PulseOffDelay,
+// 6=PulseOffTime, 7=PulseOnTime,
+// 8=ContOnDelay, 9=ContOffDelay,
+// 10=ContOffTime, 11=ContOnTime
+// ================================================
+IF Wrk_HandMode THEN
+    IF Sts_Out THEN Wrk_State := 1; ELSE Wrk_State := 0; END_IF;
+ELSIF NOT Sts_Out AND NOT Wrk_PulseActive AND NOT tOnDelay.Q AND tOnDelay.IN THEN
+    Wrk_State := 2;                             // On-delay
+ELSIF Sts_Out AND NOT Wrk_PulseActive AND NOT tOffDelay.Q AND tOffDelay.IN THEN
+    Wrk_State := 3;                             // Off-delay
+ELSIF Wrk_PulseActive AND Wrk_ContPulse AND Wrk_PulseOut THEN
+    Wrk_State := 11;                            // Cont on-pulse time
+ELSIF Wrk_PulseActive AND Wrk_ContPulse AND NOT Wrk_PulseOut THEN
+    Wrk_State := 10;                            // Cont off-pulse time
+ELSIF Wrk_PulseActive AND Wrk_PulseOut THEN
+    Wrk_State := 7;                             // Single on-pulse time
+ELSIF Wrk_PulseActive AND NOT Wrk_PulseOut THEN
+    Wrk_State := 6;                             // Single off-pulse time
+ELSIF Sts_Out THEN
+    Wrk_State := 1;
+ELSE
+    Wrk_State := 0;
+END_IF;
+
+Val_State := Wrk_State;
+
+
+// ================================================
+// Physical output (not driven in sim or hand)
+// ================================================
+IF Inp_Sim OR Wrk_HandMode THEN
+    Out := FALSE;
+ELSE
+    Out := Sts_Out;
+END_IF;
+
+
+// ================================================
+// Fail-to-confirm timers
+// Run based on Sts_Out, skipped in hand mode
+// ================================================
+tOnFail(IN := Sts_Out AND NOT Wrk_HandMode,
+        PT := Cfg_OnFailT);
+tOffFail(IN := (NOT Sts_Out) AND NOT Wrk_HandMode,
+         PT := Cfg_OffFailT);
+
+Sts_OnFail  := tOnFail.Q AND (Val_Fdbk &lt;&gt; 2) AND NOT Wrk_HandMode
+               AND (Cfg_UseOnFdbk OR Cfg_UseOffFdbk);
+Sts_OffFail := tOffFail.Q AND (Val_Fdbk &lt;&gt; 1) AND NOT Wrk_HandMode
+               AND (Cfg_UseOnFdbk OR Cfg_UseOffFdbk);
+
+
+// ================================================
+// Alarm processing
+// ================================================
+Alm_OnFail := P_Alarm(
+    HasAlm    := Cfg_HasOnFailAlm,
+    ResetReqd := Cfg_OnFailResetReqd,
+    ResetCmd  := Wrk_ResetAlm,
+    Cond      := Sts_OnFail,
+    Prev      := Alm_OnFail);
+
+Alm_OffFail := P_Alarm(
+    HasAlm    := Cfg_HasOffFailAlm,
+    ResetReqd := Cfg_OffFailResetReqd,
+    ResetCmd  := Wrk_ResetAlm,
+    Cond      := Sts_OffFail,
+    Prev      := Alm_OffFail);
+
+Alm_IOFault := P_Alarm(
+    HasAlm    := Cfg_HasIOFaultAlm,
+    ResetReqd := Cfg_IOFaultResetReqd,
+    ResetCmd  := Wrk_ResetAlm,
+    Cond      := Wrk_IOFaultCond,
+    Prev      := Alm_IOFault);
+
+Alm_IntlkTrip := P_Alarm(
+    HasAlm    := Cfg_HasIntlkTripAlm,
+    ResetReqd := Cfg_IntlkTripResetReqd,
+    ResetCmd  := Wrk_ResetAlm,
+    Cond      := Sts_IntlkTrip,
+    Prev      := Alm_IntlkTrip);
+
+
+// ================================================
+// Ready to reset
+// ================================================
+Sts_RdyReset :=
+    (Cfg_OnFailResetReqd AND Alm_OnFail AND NOT Sts_OnFail)
+    OR (Cfg_OffFailResetReqd AND Alm_OffFail AND NOT Sts_OffFail)
+    OR (Cfg_IOFaultResetReqd AND Alm_IOFault AND NOT Sts_IOFault)
+    OR (Cfg_IntlkTripResetReqd AND Alm_IntlkTrip AND NOT Sts_IntlkTrip)
+    OR Nrdy_Fail
+    OR (Nrdy_IOFault AND NOT Sts_IOFault);
+
+
+// ================================================
+// Val_Notify (alarm bitmask)
+// ================================================
+Val_Notify := 0;
+
+IF Sts_RdyReset THEN
+    Val_Notify := Val_Notify + 1;
+END_IF;
+IF Alm_OnFail THEN
+    Val_Notify := Val_Notify + 2;
+END_IF;
+IF Alm_OffFail THEN
+    Val_Notify := Val_Notify + 4;
+END_IF;
+IF Alm_IOFault THEN
+    Val_Notify := Val_Notify + 8;
+END_IF;
+IF Alm_IntlkTrip THEN
+    Val_Notify := Val_Notify + 16;
+END_IF;
+
+
+// ================================================
+// Val_Cmd enumeration
+// 0=None, 1=Off, 2=On, 3=OffPulse, 4=OnPulse, 5=ContPulse
+// ================================================
+IF Wrk_ContPulse THEN
+    Val_Cmd := 5;
+ELSIF Wrk_PulseActive AND NOT Wrk_PulseOut THEN
+    Val_Cmd := 3;
+ELSIF Wrk_PulseActive AND Wrk_PulseOut THEN
+    Val_Cmd := 4;
+ELSIF Wrk_CmdOff THEN
+    Val_Cmd := 1;
+ELSIF Wrk_CmdOn THEN
+    Val_Cmd := 2;
+ELSE
+    Val_Cmd := 0;
+END_IF;
+
+
+// ================================================
+// Val_Sts enumeration
+// 0=Off, 1=On, 2=PulseOff, 3=PulseOn, 4=PulseCont,
+// 5=TurningOn, 6=TurningOff
+// ================================================
+IF Wrk_HandMode THEN
+    IF Val_Fdbk = 2 THEN
+        Val_Sts := 1;
+    ELSE
+        Val_Sts := 0;
+    END_IF;
+ELSIF Wrk_PulseActive AND Wrk_ContPulse THEN
+    Val_Sts := 4;
+ELSIF Wrk_PulseActive AND NOT Wrk_PulseOut THEN
+    Val_Sts := 2;
+ELSIF Wrk_PulseActive AND Wrk_PulseOut THEN
+    Val_Sts := 3;
+ELSIF Wrk_CmdOff AND Sts_Out THEN
+    Val_Sts := 5;
+ELSIF Wrk_CmdOn AND NOT Sts_Out THEN
+    Val_Sts := 6;
+ELSIF Sts_Out THEN
+    Val_Sts := 1;
+ELSE
+    Val_Sts := 0;
+END_IF;
+
+
+// ================================================
+// Val_Fault enumeration
+// 0=None, 16=OnFail/OffFail, 32=IOFault, 34=CfgErr
+// ================================================
+IF Wrk_ConfigError THEN
+    Val_Fault := 34;
+ELSIF Sts_IOFault OR Nrdy_IOFault THEN
+    Val_Fault := 32;
+ELSIF Sts_OnFail OR Sts_OffFail THEN
+    Val_Fault := 16;
+ELSE
+    Val_Fault := 0;
+END_IF;</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>0972befe-ad5c-40dc-92e5-668bed5ae9dc</ObjectId>
+          </data>
+        </addData>
+      </pou>
+    </pous>
+  </types>
+  <instances>
+    <configurations />
+  </instances>
+  <addData>
+    <data name="http://www.3s-software.com/plcopenxml/projectstructure" handleUnknown="discard">
+      <ProjectStructure>
+        <Folder Name="Function Blocks">
+          <Object Name="P_Dout" ObjectId="0972befe-ad5c-40dc-92e5-668bed5ae9dc" />
+        </Folder>
+      </ProjectStructure>
+    </data>
+  </addData>
+</project>

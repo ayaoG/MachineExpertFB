@@ -1,0 +1,127 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<project xmlns="http://www.plcopen.org/xml/tc6_0200">
+  <fileHeader companyName="" productName="Machine Expert Logic Builder" productVersion="V19.2.3.0" creationDateTime="2026-07-24T10:01:28.2289364" />
+  <contentHeader name="Untitled4" version="0.0.0.0" modificationDateTime="2026-07-22T14:38:10.8560453" author="XHQ">
+    <coordinateInfo>
+      <fbd>
+        <scaling x="1" y="1" />
+      </fbd>
+      <ld>
+        <scaling x="1" y="1" />
+      </ld>
+      <sfc>
+        <scaling x="1" y="1" />
+      </sfc>
+    </coordinateInfo>
+    <addData>
+      <data name="http://www.3s-software.com/plcopenxml/projectinformation" handleUnknown="implementation">
+        <ProjectInformation>
+          <property name="Author" type="string">XHQ</property>
+          <property name="Company" type="string" />
+          <property name="Description" type="string" />
+          <property name="Project" type="string">SS1011D-2025187_IOCEedit20260711</property>
+          <property name="Title" type="string">Untitled4</property>
+          <property name="Version" type="version">0.0.0.0</property>
+        </ProjectInformation>
+      </data>
+    </addData>
+  </contentHeader>
+  <types>
+    <dataTypes />
+    <pous>
+      <pou name="P_Ain_CFG" pouType="functionBlock">
+        <interface>
+          <inOutVars>
+            <variable name="P_Ain">
+              <type>
+                <derived name="P_AIn" />
+              </type>
+            </variable>
+            <variable name="Cfg">
+              <type>
+                <derived name="P_Ain_CFG_UDT" />
+              </type>
+            </variable>
+          </inOutVars>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">P_Ain.Cfg_InpRawMin := Cfg.Cfg_InpRawMin;
+P_Ain.Cfg_InpRawMax := Cfg.Cfg_InpRawMax;
+P_Ain.Cfg_PVEUMin := Cfg.Cfg_PVEUMin;
+P_Ain.Cfg_PVEUMax := Cfg.Cfg_PVEUMax;
+
+P_Ain.Cfg_FiltTC := Cfg.Cfg_FiltTC;
+
+P_Ain.Cfg_FailLoLim := Cfg.Cfg_FailLoLim;
+P_Ain.Cfg_FailHiLim := Cfg.Cfg_FailHiLim;
+P_Ain.Cfg_FailDB := Cfg.Cfg_FailDB;
+P_Ain.Cfg_FailGateDly := Cfg.Cfg_FailGateDly;
+P_Ain.Cfg_FailOnDly := Cfg.Cfg_FailOnDly;
+P_Ain.Cfg_FailOffDly := Cfg.Cfg_FailOffDly;
+P_Ain.Cfg_HasFailAlm := Cfg.Cfg_HasFailAlm;
+P_Ain.Cfg_FailResetReqd := Cfg.Cfg_FailResetReqd;
+
+P_Ain.Cfg_LoLoLim := Cfg.Cfg_LoLoLim;
+P_Ain.Cfg_LoLoDB := Cfg.Cfg_LoLoDB;
+P_Ain.Cfg_LoLoGateDly := Cfg.Cfg_LoLoGateDly;
+P_Ain.Cfg_LoLoOnDly := Cfg.Cfg_LoLoOnDly;
+P_Ain.Cfg_LoLoOffDly := Cfg.Cfg_LoLoOffDly;
+P_Ain.Cfg_HasLoLoAlm := Cfg.Cfg_HasLoLoAlm;
+P_Ain.Cfg_LoLoResetReqd := Cfg.Cfg_LoLoResetReqd;
+
+P_Ain.Cfg_LoLim := Cfg.Cfg_LoLim;
+P_Ain.Cfg_LoDB := Cfg.Cfg_LoDB;
+P_Ain.Cfg_LoGateDly := Cfg.Cfg_LoGateDly;
+P_Ain.Cfg_LoOnDly := Cfg.Cfg_LoOnDly;
+P_Ain.Cfg_LoOffDly := Cfg.Cfg_LoOffDly;
+P_Ain.Cfg_HasLoAlm := Cfg.Cfg_HasLoAlm;
+P_Ain.Cfg_LoResetReqd := Cfg.Cfg_LoResetReqd;
+
+P_Ain.Cfg_HiLim := Cfg.Cfg_HiLim;
+P_Ain.Cfg_HiDB := Cfg.Cfg_HiDB;
+P_Ain.Cfg_HiGateDly := Cfg.Cfg_HiGateDly;
+P_Ain.Cfg_HiOnDly := Cfg.Cfg_HiOnDly;
+P_Ain.Cfg_HiOffDly := Cfg.Cfg_HiOffDly;
+P_Ain.Cfg_HasHiAlm := Cfg.Cfg_HasHiAlm;
+P_Ain.Cfg_HiResetReqd := Cfg.Cfg_HiResetReqd;
+
+P_Ain.Cfg_HiHiLim := Cfg.Cfg_HiHiLim;
+P_Ain.Cfg_HiHiDB := Cfg.Cfg_HiHiDB;
+P_Ain.Cfg_HiHiGateDly := Cfg.Cfg_HiHiGateDly;
+P_Ain.Cfg_HiHiOnDly := Cfg.Cfg_HiHiOnDly;
+P_Ain.Cfg_HiHiOffDly := Cfg.Cfg_HiHiOffDly;
+P_Ain.Cfg_HasHiHiAlm := Cfg.Cfg_HasHiHiAlm;
+P_Ain.Cfg_HiHiResetReqd := Cfg.Cfg_HiHiResetReqd;
+
+P_Ain.Cfg_CtrlLoLoLim := Cfg.Cfg_CtrlLoLoLim;
+P_Ain.Cfg_CtrlLoLoDB := Cfg.Cfg_CtrlLoLoDB;
+P_Ain.Cfg_CtrlLoLim := Cfg.Cfg_CtrlLoLim;
+P_Ain.Cfg_CtrlLoDB := Cfg.Cfg_CtrlLoDB;
+P_Ain.Cfg_CtrlHiLim := Cfg.Cfg_CtrlHiLim;
+P_Ain.Cfg_CtrlHiDB := Cfg.Cfg_CtrlHiDB;
+P_Ain.Cfg_CtrlHiHiLim := Cfg.Cfg_CtrlHiHiLim;
+P_Ain.Cfg_CtrlHiHiDB := Cfg.Cfg_CtrlHiHiDB;</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>0dfa713c-7c05-4aa2-8f6c-f837bb8c9520</ObjectId>
+          </data>
+        </addData>
+      </pou>
+    </pous>
+  </types>
+  <instances>
+    <configurations />
+  </instances>
+  <addData>
+    <data name="http://www.3s-software.com/plcopenxml/projectstructure" handleUnknown="discard">
+      <ProjectStructure>
+        <Folder Name="Function Blocks">
+          <Object Name="P_Ain_CFG" ObjectId="0dfa713c-7c05-4aa2-8f6c-f837bb8c9520" />
+        </Folder>
+      </ProjectStructure>
+    </data>
+  </addData>
+</project>

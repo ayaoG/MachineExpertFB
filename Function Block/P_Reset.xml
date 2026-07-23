@@ -1,0 +1,160 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<project xmlns="http://www.plcopen.org/xml/tc6_0200">
+  <fileHeader companyName="" productName="Machine Expert Logic Builder" productVersion="V19.2.3.0" creationDateTime="2026-07-24T10:01:49.8436931" />
+  <contentHeader name="Untitled4" version="0.0.0.0" modificationDateTime="2026-07-22T14:38:10.8560453" author="XHQ">
+    <coordinateInfo>
+      <fbd>
+        <scaling x="1" y="1" />
+      </fbd>
+      <ld>
+        <scaling x="1" y="1" />
+      </ld>
+      <sfc>
+        <scaling x="1" y="1" />
+      </sfc>
+    </coordinateInfo>
+    <addData>
+      <data name="http://www.3s-software.com/plcopenxml/projectinformation" handleUnknown="implementation">
+        <ProjectInformation>
+          <property name="Author" type="string">XHQ</property>
+          <property name="Company" type="string" />
+          <property name="Description" type="string" />
+          <property name="Project" type="string">SS1011D-2025187_IOCEedit20260711</property>
+          <property name="Title" type="string">Untitled4</property>
+          <property name="Version" type="version">0.0.0.0</property>
+        </ProjectInformation>
+      </data>
+    </addData>
+  </contentHeader>
+  <types>
+    <dataTypes />
+    <pous>
+      <pou name="P_Reset" pouType="functionBlock">
+        <interface>
+          <inputVars>
+            <variable name="Pcmd_Reset">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Program reset command </xhtml>
+              </documentation>
+            </variable>
+            <variable name="Ocmd_Reset">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Operator reset command </xhtml>
+              </documentation>
+            </variable>
+            <variable name="Inp_Reset">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> External reset pushbutton / reset from another object </xhtml>
+              </documentation>
+            </variable>
+            <variable name="Inp_ResetReqd">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> 1 = some associated object is ready to be reset </xhtml>
+              </documentation>
+            </variable>
+            <variable name="Cfg_ResetHoldT">
+              <type>
+                <TIME />
+              </type>
+              <initialValue>
+                <simpleValue value="TIME#500ms" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Minimum reset output hold time </xhtml>
+              </documentation>
+            </variable>
+          </inputVars>
+          <outputVars>
+            <variable name="Out_Reset">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Reset output pulse/hold </xhtml>
+              </documentation>
+            </variable>
+            <variable name="Sts_RdyReset">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> 1 = reset required and not already resetting </xhtml>
+              </documentation>
+            </variable>
+          </outputVars>
+          <localVars>
+            <variable name="Wrk_ResetCond">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Wrk_HoldT">
+              <type>
+                <derived name="TOF" />
+              </type>
+            </variable>
+          </localVars>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">(* Any reset initiator *)
+Wrk_ResetCond :=
+    Pcmd_Reset
+    OR Ocmd_Reset
+    OR Inp_Reset;
+
+
+(* Hold timer
+   IEC TOF.Q turns on immediately when IN = 1
+   and stays on for PT after IN goes back to 0 *)
+Wrk_HoldT(
+    IN := Wrk_ResetCond,
+    PT := Cfg_ResetHoldT
+);
+
+
+(* Reset output *)
+Out_Reset := Wrk_HoldT.Q;
+
+
+(* Ready to reset
+   Show ready only when something needs reset
+   and we are not already sending reset *)
+Sts_RdyReset :=
+    Inp_ResetReqd
+    AND NOT Out_Reset;</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>20fe3550-39df-4f64-ad5f-a3d954e2c341</ObjectId>
+          </data>
+        </addData>
+      </pou>
+    </pous>
+  </types>
+  <instances>
+    <configurations />
+  </instances>
+  <addData>
+    <data name="http://www.3s-software.com/plcopenxml/projectstructure" handleUnknown="discard">
+      <ProjectStructure>
+        <Folder Name="Function Blocks">
+          <Object Name="P_Reset" ObjectId="20fe3550-39df-4f64-ad5f-a3d954e2c341" />
+        </Folder>
+      </ProjectStructure>
+    </data>
+  </addData>
+</project>

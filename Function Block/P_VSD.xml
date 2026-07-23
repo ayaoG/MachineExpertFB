@@ -1,0 +1,1655 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<project xmlns="http://www.plcopen.org/xml/tc6_0200">
+  <fileHeader companyName="" productName="Machine Expert Logic Builder" productVersion="V19.2.3.0" creationDateTime="2026-07-24T10:01:53.3447153" />
+  <contentHeader name="Untitled4" version="0.0.0.0" modificationDateTime="2026-07-22T14:38:10.8560453" author="XHQ">
+    <coordinateInfo>
+      <fbd>
+        <scaling x="1" y="1" />
+      </fbd>
+      <ld>
+        <scaling x="1" y="1" />
+      </ld>
+      <sfc>
+        <scaling x="1" y="1" />
+      </sfc>
+    </coordinateInfo>
+    <addData>
+      <data name="http://www.3s-software.com/plcopenxml/projectinformation" handleUnknown="implementation">
+        <ProjectInformation>
+          <property name="Author" type="string">XHQ</property>
+          <property name="Company" type="string" />
+          <property name="Description" type="string" />
+          <property name="Project" type="string">SS1011D-2025187_IOCEedit20260711</property>
+          <property name="Title" type="string">Untitled4</property>
+          <property name="Version" type="version">0.0.0.0</property>
+        </ProjectInformation>
+      </data>
+    </addData>
+  </contentHeader>
+  <types>
+    <dataTypes />
+    <pous>
+      <pou name="P_VSD" pouType="functionBlock">
+        <interface>
+          <inputVars>
+            <variable name="Cmd_Prog">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="TRUE" />
+              </initialValue>
+            </variable>
+            <variable name="Cmd_Oper">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Inp_Sim">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Inp_Fault">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Inp_Alarm">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Inp_Running">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Inp_ActualDir">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Inp_Ready">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Inp_Hand">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Inp_AtSpeed">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Inp_Accelerating">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Inp_Decelerating">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Inp_CommsFault">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Inp_SpeedFdbk">
+              <type>
+                <INT />
+              </type>
+            </variable>
+            <variable name="Inp_LastFaultCode">
+              <type>
+                <INT />
+              </type>
+            </variable>
+            <variable name="Inp_OutCurrent">
+              <type>
+                <INT />
+              </type>
+            </variable>
+            <variable name="Inp_OutputVoltage">
+              <type>
+                <INT />
+              </type>
+            </variable>
+            <variable name="Inp_OutputPower">
+              <type>
+                <INT />
+              </type>
+            </variable>
+            <variable name="Inp_OutTorque">
+              <type>
+                <INT />
+              </type>
+            </variable>
+            <variable name="Inp_SpeedRef">
+              <type>
+                <INT />
+              </type>
+            </variable>
+            <variable name="Inp_PermOK">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="TRUE" />
+              </initialValue>
+            </variable>
+            <variable name="Inp_IntlkOK">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="TRUE" />
+              </initialValue>
+            </variable>
+            <variable name="Pcmd_Fwd">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Pcmd_Rev">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Pcmd_Stop">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Pcmd_Reset">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Ocmd_Fwd">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Ocmd_Rev">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Ocmd_Stop">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Ocmd_Reset">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="PSet_SpeedRef">
+              <type>
+                <REAL />
+              </type>
+            </variable>
+            <variable name="PSet_DataLink">
+              <type>
+                <REAL />
+              </type>
+            </variable>
+            <variable name="OSet_SpeedRef">
+              <type>
+                <REAL />
+              </type>
+            </variable>
+            <variable name="OSet_DataLink">
+              <type>
+                <REAL />
+              </type>
+            </variable>
+            <variable name="Cfg_HasReverse">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Cfg_BumplessEnable">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Cfg_HasRunFdbk">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Cfg_UseRunFdbk">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Cfg_HasSpeedFdbk">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Cfg_UseSpeedFdbk">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Cfg_HasInpDatalink">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Cfg_HasOutDatalink">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Cfg_HasFailToStartAlm">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="TRUE" />
+              </initialValue>
+            </variable>
+            <variable name="Cfg_HasFailToStopAlm">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="TRUE" />
+              </initialValue>
+            </variable>
+            <variable name="Cfg_HasIntlkTripAlm">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Cfg_HasDriveFaultAlm">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="TRUE" />
+              </initialValue>
+            </variable>
+            <variable name="Cfg_HasIOFaultAlm">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="TRUE" />
+              </initialValue>
+            </variable>
+            <variable name="Cfg_FailToStartResetReqd">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="TRUE" />
+              </initialValue>
+            </variable>
+            <variable name="Cfg_FailToStopResetReqd">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="TRUE" />
+              </initialValue>
+            </variable>
+            <variable name="Cfg_IntlkTripResetReqd">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Cfg_DriveFaultResetReqd">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="TRUE" />
+              </initialValue>
+            </variable>
+            <variable name="Cfg_IOFaultResetReqd">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="TRUE" />
+              </initialValue>
+            </variable>
+            <variable name="Cfg_FailToStartT">
+              <type>
+                <TIME />
+              </type>
+              <initialValue>
+                <simpleValue value="TIME#10s0ms" />
+              </initialValue>
+            </variable>
+            <variable name="Cfg_FailToStopT">
+              <type>
+                <TIME />
+              </type>
+              <initialValue>
+                <simpleValue value="TIME#10s0ms" />
+              </initialValue>
+            </variable>
+            <variable name="Cfg_SpeedRef_BumpTol">
+              <type>
+                <REAL />
+              </type>
+              <initialValue>
+                <simpleValue value="0.1" />
+              </initialValue>
+            </variable>
+            <variable name="Cfg_DataLink_BumpTol">
+              <type>
+                <REAL />
+              </type>
+              <initialValue>
+                <simpleValue value="0.1" />
+              </initialValue>
+            </variable>
+            <variable name="Cfg_SpeedRef_MinEU">
+              <type>
+                <REAL />
+              </type>
+              <initialValue>
+                <simpleValue value="0.0" />
+              </initialValue>
+            </variable>
+            <variable name="Cfg_SpeedRef_MaxEU">
+              <type>
+                <REAL />
+              </type>
+              <initialValue>
+                <simpleValue value="50.0" />
+              </initialValue>
+            </variable>
+            <variable name="Cfg_SpeedRef_MinRaw">
+              <type>
+                <INT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="Cfg_SpeedRef_MaxRaw">
+              <type>
+                <INT />
+              </type>
+              <initialValue>
+                <simpleValue value="500" />
+              </initialValue>
+            </variable>
+            <variable name="Cfg_DataLink_MinEU">
+              <type>
+                <REAL />
+              </type>
+              <initialValue>
+                <simpleValue value="0.0" />
+              </initialValue>
+            </variable>
+            <variable name="Cfg_DataLink_MaxEU">
+              <type>
+                <REAL />
+              </type>
+              <initialValue>
+                <simpleValue value="100.0" />
+              </initialValue>
+            </variable>
+            <variable name="Cfg_DataLink_MinRaw">
+              <type>
+                <INT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="Cfg_DataLink_MaxRaw">
+              <type>
+                <INT />
+              </type>
+              <initialValue>
+                <simpleValue value="10000" />
+              </initialValue>
+            </variable>
+            <variable name="Cfg_SpeedFdbkEUMin">
+              <type>
+                <REAL />
+              </type>
+              <initialValue>
+                <simpleValue value="0.0" />
+              </initialValue>
+            </variable>
+            <variable name="Cfg_SpeedFdbkEUMax">
+              <type>
+                <REAL />
+              </type>
+              <initialValue>
+                <simpleValue value="50.0" />
+              </initialValue>
+            </variable>
+            <variable name="Cfg_SpeedFdbkRawMin">
+              <type>
+                <INT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="Cfg_SpeedFdbkRawMax">
+              <type>
+                <INT />
+              </type>
+              <initialValue>
+                <simpleValue value="500" />
+              </initialValue>
+            </variable>
+            <variable name="Cfg_MinSpdRef">
+              <type>
+                <REAL />
+              </type>
+              <initialValue>
+                <simpleValue value="0.0" />
+              </initialValue>
+            </variable>
+            <variable name="Cfg_MaxSpdRef">
+              <type>
+                <REAL />
+              </type>
+              <initialValue>
+                <simpleValue value="50.0" />
+              </initialValue>
+            </variable>
+          </inputVars>
+          <outputVars>
+            <variable name="Out_Reset">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Out_Run">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Out_Fwd">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Out_Rev">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Out_Start">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Out_Stop">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Out_SpeedRef">
+              <type>
+                <INT />
+              </type>
+            </variable>
+            <variable name="Out_DataLink">
+              <type>
+                <INT />
+              </type>
+            </variable>
+            <variable name="Val_SpeedRef">
+              <type>
+                <REAL />
+              </type>
+            </variable>
+            <variable name="Val_SpeedFdbk">
+              <type>
+                <REAL />
+              </type>
+            </variable>
+            <variable name="Val_InpDatalink">
+              <type>
+                <REAL />
+              </type>
+            </variable>
+            <variable name="Val_OutDatalink">
+              <type>
+                <REAL />
+              </type>
+            </variable>
+            <variable name="Val_LastFaultCode">
+              <type>
+                <DINT />
+              </type>
+            </variable>
+            <variable name="Val_Cmd">
+              <type>
+                <DINT />
+              </type>
+            </variable>
+            <variable name="Val_Fdbk">
+              <type>
+                <DINT />
+              </type>
+            </variable>
+            <variable name="Val_Sts">
+              <type>
+                <DINT />
+              </type>
+            </variable>
+            <variable name="Val_Fault">
+              <type>
+                <DINT />
+              </type>
+            </variable>
+            <variable name="Val_Notify">
+              <type>
+                <DINT />
+              </type>
+            </variable>
+            <variable name="Sts_Prog">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Sts_Oper">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Sts_NotReady">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Sts_Available">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Sts_NotRdy">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Nrdy_Fail">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Sts_Alarm">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Sts_Hand">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Sts_AtSpeed">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Sts_Accelerating">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Sts_Decelerating">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Sts_FailToStart">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Sts_FailToStop">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Sts_DriveFault">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Sts_IOFault">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Sts_IntlkTrip">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Sts_RunningFwd">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Sts_RunningRev">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Sts_StartingFwd">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Sts_StartingRev">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Sts_Stopping">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Sts_Stopped">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Sts_CommandDir">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Sts_BumplessActive">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Sts_CommandConflict">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Sts_RdyReset">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Alm_FailToStart">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Alm_FailToStop">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Alm_DriveFault">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Alm_IOFault">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Alm_IntlkTrip">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+          </outputVars>
+          <localVars>
+            <variable name="Wrk_ModeProg">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Wrk_PrevModeProg">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Wrk_ModeChange">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Wrk_CmdProg">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Wrk_CmdOper">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Wrk_SrcCmdFwd">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Wrk_SrcCmdRev">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Wrk_SrcCmdStop">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Wrk_SrcCmdReset">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Wrk_CmdFwd">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Wrk_CmdRev">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Wrk_CmdStop">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Wrk_CmdReset">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Wrk_RunCmd">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Wrk_CmdFwdOnly">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Wrk_CmdRevOnly">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Wrk_StopDemand">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Wrk_HandMode">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Wrk_LastCmdFwd">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Wrk_LastCmdRev">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Wrk_LastCmdStop">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Wrk_BumplessHold">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Wrk_BumplessCmdDone">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Wrk_SpeedMatched">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Wrk_DataMatched">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Wrk_SrcSpeedRef">
+              <type>
+                <REAL />
+              </type>
+            </variable>
+            <variable name="Wrk_SrcDataLink">
+              <type>
+                <REAL />
+              </type>
+            </variable>
+            <variable name="Wrk_SpeedRef">
+              <type>
+                <REAL />
+              </type>
+            </variable>
+            <variable name="Wrk_DataLink">
+              <type>
+                <REAL />
+              </type>
+            </variable>
+            <variable name="Wrk_LastSpeedRef">
+              <type>
+                <REAL />
+              </type>
+            </variable>
+            <variable name="Wrk_LastDataLink">
+              <type>
+                <REAL />
+              </type>
+            </variable>
+            <variable name="Wrk_SpeedRawReal">
+              <type>
+                <REAL />
+              </type>
+            </variable>
+            <variable name="Wrk_DataRawReal">
+              <type>
+                <REAL />
+              </type>
+            </variable>
+            <variable name="Wrk_StartReq">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Wrk_StopReq">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Wrk_ResetAlm">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Wrk_Trip">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Wrk_NotRdy">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Wrk_ConfigError">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Wrk_RunFb">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Wrk_RunFbDir">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Wrk_StartFailCond">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Wrk_StopFailCond">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Wrk_SimRunning">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Wrk_SimDir">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Wrk_IOFaultCond">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Wrk_DriveFaultCond">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Wrk_IntlkTripCond">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Wrk_PrevPcmdFwd">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> --- Command edge detection ---</xhtml>
+              </documentation>
+            </variable>
+            <variable name="Wrk_PrevPcmdRev">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Wrk_PrevPcmdStop">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Wrk_PrevOcmdFwd">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Wrk_PrevOcmdRev">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Wrk_PrevOcmdStop">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Wrk_PcmdFwdEdge">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Wrk_PcmdRevEdge">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Wrk_PcmdStopEdge">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Wrk_OcmdFwdEdge">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Wrk_OcmdRevEdge">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Wrk_OcmdStopEdge">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="StartTimer">
+              <type>
+                <derived name="TON" />
+              </type>
+            </variable>
+            <variable name="StopTimer">
+              <type>
+                <derived name="TON" />
+              </type>
+            </variable>
+          </localVars>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">(* Mode *)
+IF Cmd_Oper THEN
+    Wrk_ModeProg := FALSE;
+ELSIF Cmd_Prog THEN
+    Wrk_ModeProg := TRUE;
+END_IF;
+
+Wrk_ModeChange := Wrk_ModeProg XOR Wrk_PrevModeProg;
+
+
+(* --------------------------------------
+   Auto-correct Min/Max pairs
+   -------------------------------------- *)
+Cfg_MinSpdRef := P_LimitMinMaxReal(
+    MinVal := Cfg_MinSpdRef,
+    MaxVal := Cfg_MaxSpdRef,
+    MaxOut =&gt; Cfg_MaxSpdRef
+);
+
+Cfg_SpeedRef_MinEU := P_LimitMinMaxReal(
+    MinVal := Cfg_SpeedRef_MinEU,
+    MaxVal := Cfg_SpeedRef_MaxEU,
+    MaxOut =&gt; Cfg_SpeedRef_MaxEU
+);
+
+Cfg_SpeedRef_MinRaw := P_LimitMinMaxInt(
+    MinVal := Cfg_SpeedRef_MinRaw,
+    MaxVal := Cfg_SpeedRef_MaxRaw,
+    MaxOut =&gt; Cfg_SpeedRef_MaxRaw
+);
+
+Cfg_DataLink_MinEU := P_LimitMinMaxReal(
+    MinVal := Cfg_DataLink_MinEU,
+    MaxVal := Cfg_DataLink_MaxEU,
+    MaxOut =&gt; Cfg_DataLink_MaxEU
+);
+
+Cfg_DataLink_MinRaw := P_LimitMinMaxInt(
+    MinVal := Cfg_DataLink_MinRaw,
+    MaxVal := Cfg_DataLink_MaxRaw,
+    MaxOut =&gt; Cfg_DataLink_MaxRaw
+);
+
+Cfg_SpeedFdbkEUMin := P_LimitMinMaxReal(
+    MinVal := Cfg_SpeedFdbkEUMin,
+    MaxVal := Cfg_SpeedFdbkEUMax,
+    MaxOut =&gt; Cfg_SpeedFdbkEUMax
+);
+
+Cfg_SpeedFdbkRawMin := P_LimitMinMaxInt(
+    MinVal := Cfg_SpeedFdbkRawMin,
+    MaxVal := Cfg_SpeedFdbkRawMax,
+    MaxOut =&gt; Cfg_SpeedFdbkRawMax
+);
+
+
+(* Config validation *)
+Wrk_ConfigError :=
+    (Cfg_UseRunFdbk AND NOT Cfg_HasRunFdbk)
+    OR
+    (Cfg_UseSpeedFdbk AND NOT Cfg_HasSpeedFdbk)
+    OR
+    (Cfg_SpeedRef_MaxEU = Cfg_SpeedRef_MinEU)
+    OR
+    (Cfg_SpeedRef_MaxRaw = Cfg_SpeedRef_MinRaw)
+    OR
+    (Cfg_DataLink_MaxEU = Cfg_DataLink_MinEU)
+    OR
+    (Cfg_DataLink_MaxRaw = Cfg_DataLink_MinRaw)
+    OR
+    (Cfg_HasSpeedFdbk AND (Cfg_SpeedFdbkEUMax = Cfg_SpeedFdbkEUMin))
+    OR
+    (Cfg_HasSpeedFdbk AND (Cfg_SpeedFdbkRawMax = Cfg_SpeedFdbkRawMin));
+
+
+(* ======================================================
+   Command edge detection and internal latching
+   Commands are momentary — FB latches last received cmd.
+   OCmd inputs self-clear after reading.
+   PCmd works as momentary or held (level).
+   ====================================================== *)
+
+(* Detect rising edges on source commands *)
+Wrk_PcmdFwdEdge  := Pcmd_Fwd  AND NOT Wrk_PrevPcmdFwd;
+Wrk_PcmdRevEdge  := Pcmd_Rev  AND NOT Wrk_PrevPcmdRev;
+Wrk_PcmdStopEdge := Pcmd_Stop AND NOT Wrk_PrevPcmdStop;
+Wrk_PrevPcmdFwd  := Pcmd_Fwd;
+Wrk_PrevPcmdRev  := Pcmd_Rev;
+Wrk_PrevPcmdStop := Pcmd_Stop;
+
+Wrk_OcmdFwdEdge  := Ocmd_Fwd  AND NOT Wrk_PrevOcmdFwd;
+Wrk_OcmdRevEdge  := Ocmd_Rev  AND NOT Wrk_PrevOcmdRev;
+Wrk_OcmdStopEdge := Ocmd_Stop AND NOT Wrk_PrevOcmdStop;
+Wrk_PrevOcmdFwd  := Ocmd_Fwd;
+Wrk_PrevOcmdRev  := Ocmd_Rev;
+Wrk_PrevOcmdStop := Ocmd_Stop;
+
+
+(* Source select — latch on edge from active mode *)
+IF Wrk_ModeProg THEN
+    IF Wrk_PcmdFwdEdge THEN
+        Wrk_SrcCmdFwd  := TRUE;
+        Wrk_SrcCmdRev  := FALSE;
+        Wrk_SrcCmdStop := FALSE;
+    ELSIF Wrk_PcmdRevEdge THEN
+        Wrk_SrcCmdFwd  := FALSE;
+        Wrk_SrcCmdRev  := TRUE;
+        Wrk_SrcCmdStop := FALSE;
+    ELSIF Wrk_PcmdStopEdge THEN
+        Wrk_SrcCmdFwd  := FALSE;
+        Wrk_SrcCmdRev  := FALSE;
+        Wrk_SrcCmdStop := TRUE;
+    END_IF;
+    (* PCmd also works as level — if held high, keep latched *)
+    IF Pcmd_Fwd AND NOT Pcmd_Rev AND NOT Pcmd_Stop THEN
+        Wrk_SrcCmdFwd  := TRUE;
+        Wrk_SrcCmdRev  := FALSE;
+        Wrk_SrcCmdStop := FALSE;
+    ELSIF Pcmd_Rev AND NOT Pcmd_Fwd AND NOT Pcmd_Stop THEN
+        Wrk_SrcCmdFwd  := FALSE;
+        Wrk_SrcCmdRev  := TRUE;
+        Wrk_SrcCmdStop := FALSE;
+    ELSIF Pcmd_Stop AND NOT Pcmd_Fwd AND NOT Pcmd_Rev THEN
+        Wrk_SrcCmdFwd  := FALSE;
+        Wrk_SrcCmdRev  := FALSE;
+        Wrk_SrcCmdStop := TRUE;
+    END_IF;
+
+    Wrk_SrcCmdReset := Pcmd_Reset;
+
+    Wrk_SrcSpeedRef := P_ClampReal(
+        InVal := PSet_SpeedRef,
+        MinVal := Cfg_MinSpdRef,
+        MaxVal := Cfg_MaxSpdRef
+    );
+    Wrk_SrcDataLink := PSet_DataLink;
+ELSE
+    IF Wrk_OcmdFwdEdge THEN
+        Wrk_SrcCmdFwd  := TRUE;
+        Wrk_SrcCmdRev  := FALSE;
+        Wrk_SrcCmdStop := FALSE;
+    ELSIF Wrk_OcmdRevEdge THEN
+        Wrk_SrcCmdFwd  := FALSE;
+        Wrk_SrcCmdRev  := TRUE;
+        Wrk_SrcCmdStop := FALSE;
+    ELSIF Wrk_OcmdStopEdge THEN
+        Wrk_SrcCmdFwd  := FALSE;
+        Wrk_SrcCmdRev  := FALSE;
+        Wrk_SrcCmdStop := TRUE;
+    END_IF;
+
+    Wrk_SrcCmdReset := Ocmd_Reset;
+
+    Wrk_SrcSpeedRef := P_ClampReal(
+        InVal := OSet_SpeedRef,
+        MinVal := Cfg_MinSpdRef,
+        MaxVal := Cfg_MaxSpdRef
+    );
+    Wrk_SrcDataLink := OSet_DataLink;
+END_IF;
+
+
+(* Bumpless transfer *)
+IF Wrk_ModeChange THEN
+    Wrk_LastCmdFwd := Wrk_CmdFwd;
+    Wrk_LastCmdRev := Wrk_CmdRev;
+    Wrk_LastCmdStop := Wrk_CmdStop;
+    Wrk_LastSpeedRef := Wrk_SpeedRef;
+    Wrk_LastDataLink := Wrk_DataLink;
+
+    IF Cfg_BumplessEnable THEN
+        Wrk_BumplessHold := TRUE;
+        Wrk_BumplessCmdDone := FALSE;
+    ELSE
+        Wrk_BumplessHold := FALSE;
+        Wrk_BumplessCmdDone := TRUE;
+    END_IF;
+END_IF;
+
+Wrk_SpeedMatched := ABS(Wrk_SrcSpeedRef - Wrk_LastSpeedRef) &lt;= Cfg_SpeedRef_BumpTol;
+Wrk_DataMatched := ABS(Wrk_SrcDataLink - Wrk_LastDataLink) &lt;= Cfg_DataLink_BumpTol;
+
+IF Wrk_BumplessHold AND NOT Wrk_BumplessCmdDone THEN
+    Wrk_CmdFwd := Wrk_LastCmdFwd;
+    Wrk_CmdRev := Wrk_LastCmdRev;
+    Wrk_CmdStop := Wrk_LastCmdStop;
+    Wrk_CmdReset := Wrk_SrcCmdReset;
+    Wrk_BumplessCmdDone := TRUE;
+ELSE
+    Wrk_CmdFwd := Wrk_SrcCmdFwd;
+    Wrk_CmdRev := Wrk_SrcCmdRev;
+    Wrk_CmdStop := Wrk_SrcCmdStop;
+    Wrk_CmdReset := Wrk_SrcCmdReset;
+END_IF;
+
+IF Wrk_BumplessHold THEN
+    IF Wrk_SpeedMatched THEN
+        Wrk_SpeedRef := Wrk_SrcSpeedRef;
+    ELSE
+        Wrk_SpeedRef := Wrk_LastSpeedRef;
+    END_IF;
+
+    IF Wrk_DataMatched THEN
+        Wrk_DataLink := Wrk_SrcDataLink;
+    ELSE
+        Wrk_DataLink := Wrk_LastDataLink;
+    END_IF;
+
+    IF Wrk_SpeedMatched AND Wrk_DataMatched THEN
+        Wrk_BumplessHold := FALSE;
+    END_IF;
+ELSE
+    Wrk_SpeedRef := Wrk_SrcSpeedRef;
+    Wrk_DataLink := Wrk_SrcDataLink;
+END_IF;
+
+
+(* Final clamp after bumpless *)
+Wrk_SpeedRef := P_ClampReal(
+    InVal := Wrk_SpeedRef,
+    MinVal := Cfg_MinSpdRef,
+    MaxVal := Cfg_MaxSpdRef
+);
+
+
+(* Feedback model *)
+IF Inp_Sim THEN
+    Wrk_SimRunning := Out_Run;
+    Wrk_SimDir := Out_Fwd AND NOT Out_Rev;
+    Wrk_RunFb := Wrk_SimRunning;
+    Wrk_RunFbDir := Wrk_SimDir;
+ELSE
+    IF Cfg_HasRunFdbk AND Cfg_UseRunFdbk THEN
+        Wrk_RunFb := Inp_Running;
+        Wrk_RunFbDir := Inp_ActualDir;
+    ELSE
+        Wrk_RunFb := Out_Run;
+        Wrk_RunFbDir := Out_Fwd AND NOT Out_Rev;
+    END_IF;
+END_IF;
+
+
+(* Live conditions *)
+Wrk_DriveFaultCond := Inp_Fault;
+Wrk_IOFaultCond := Inp_CommsFault;
+Wrk_IntlkTripCond := NOT Inp_IntlkOK;
+Wrk_HandMode := Inp_Hand;
+
+Sts_DriveFault := Wrk_DriveFaultCond;
+Sts_IOFault := Wrk_IOFaultCond;
+Sts_IntlkTrip := Wrk_IntlkTripCond;
+
+Sts_Alarm := Inp_Alarm;
+Sts_Hand := Inp_Hand;
+
+IF Inp_Sim THEN
+    Sts_AtSpeed := Out_Run;
+    Sts_Accelerating := FALSE;
+    Sts_Decelerating := FALSE;
+ELSE
+    Sts_AtSpeed := Inp_AtSpeed;
+    Sts_Accelerating := Inp_Accelerating;
+    Sts_Decelerating := Inp_Decelerating;
+END_IF;
+
+
+(* Reset *)
+Wrk_ResetAlm := Pcmd_Reset OR Ocmd_Reset;
+
+
+(* Commands *)
+Sts_CommandConflict := Wrk_CmdFwd AND Wrk_CmdRev;
+
+Wrk_RunCmd := Wrk_CmdFwd OR Wrk_CmdRev;
+Wrk_CmdFwdOnly := Wrk_CmdFwd AND NOT Wrk_CmdRev;
+Wrk_CmdRevOnly := Wrk_CmdRev AND NOT Wrk_CmdFwd;
+Wrk_StopDemand := Wrk_CmdStop OR (NOT Wrk_RunCmd);
+
+
+(* Timers - use command intent, not final outputs *)
+Wrk_StartReq :=
+    (NOT Wrk_HandMode)
+    AND (NOT Nrdy_Fail)
+    AND Cfg_HasRunFdbk
+    AND Cfg_UseRunFdbk
+    AND (Wrk_CmdFwdOnly OR Wrk_CmdRevOnly)
+    AND NOT Wrk_CmdStop
+    AND NOT Inp_Running
+    AND NOT Inp_Fault
+    AND NOT Inp_CommsFault
+    AND Inp_IntlkOK
+    AND Inp_PermOK
+    AND Inp_Ready;
+
+Wrk_StopReq :=
+    (NOT Wrk_HandMode)
+    AND Cfg_HasRunFdbk
+    AND Cfg_UseRunFdbk
+    AND (NOT Wrk_RunCmd OR Wrk_CmdStop)
+    AND Inp_Running
+    AND NOT Inp_Fault
+    AND NOT Inp_CommsFault;
+
+StartTimer(IN := Wrk_StartReq, PT := Cfg_FailToStartT);
+StopTimer(IN := Wrk_StopReq, PT := Cfg_FailToStopT);
+
+Wrk_StartFailCond := (NOT Wrk_HandMode) AND StartTimer.Q AND NOT Inp_Running;
+Wrk_StopFailCond := (NOT Wrk_HandMode) AND StopTimer.Q AND Inp_Running;
+
+
+(* Primary fail statuses *)
+Sts_FailToStart := Wrk_StartFailCond;
+Sts_FailToStop := Wrk_StopFailCond;
+
+
+(* Latched not-ready fail *)
+IF Wrk_ResetAlm THEN
+    Nrdy_Fail := FALSE;
+ELSIF Sts_FailToStart THEN
+    Nrdy_Fail := TRUE;
+END_IF;
+
+
+(* Combined not-ready for FB control *)
+Wrk_NotRdy :=
+    (NOT Inp_Ready)
+    OR (NOT Inp_PermOK)
+    OR (NOT Inp_IntlkOK)
+    OR Wrk_HandMode
+    OR Nrdy_Fail
+    OR Sts_FailToStop
+    OR Wrk_DriveFaultCond
+    OR Wrk_IOFaultCond
+    OR Wrk_ConfigError;
+
+Sts_NotRdy := Wrk_NotRdy;
+
+
+(* Trip condition *)
+Wrk_Trip := Wrk_NotRdy;
+
+(* Clear latched commands on trip — prevents auto-restart after reset *)
+IF Wrk_Trip THEN
+    Wrk_SrcCmdFwd  := FALSE;
+    Wrk_SrcCmdRev  := FALSE;
+    Wrk_SrcCmdStop := TRUE;
+END_IF;
+
+(* Output commands *)
+IF Wrk_HandMode THEN
+    Out_Reset := FALSE;
+    Out_Stop := FALSE;
+    Out_Fwd := FALSE;
+    Out_Rev := FALSE;
+    Out_Run := FALSE;
+    Out_Start := FALSE;
+ELSE
+    Out_Reset := Wrk_CmdReset;
+
+    Out_Stop := Wrk_StopDemand OR Wrk_Trip;
+
+    IF Wrk_Trip OR Out_Stop OR Sts_CommandConflict THEN
+        Out_Fwd := FALSE;
+        Out_Rev := FALSE;
+    ELSE
+        Out_Fwd := Wrk_CmdFwdOnly;
+        Out_Rev := Wrk_CmdRevOnly AND Cfg_HasReverse;
+    END_IF;
+
+    Out_Run := Out_Fwd OR Out_Rev;
+    Out_Start := FALSE;
+END_IF;
+
+
+(* Alarm processing *)
+Alm_DriveFault := P_Alarm(
+    HasAlm := Cfg_HasDriveFaultAlm,
+    ResetReqd := Cfg_DriveFaultResetReqd,
+    ResetCmd := Wrk_ResetAlm,
+    Cond := Wrk_DriveFaultCond,
+    Prev := Alm_DriveFault);
+
+Alm_IOFault := P_Alarm(
+    HasAlm := Cfg_HasIOFaultAlm,
+    ResetReqd := Cfg_IOFaultResetReqd,
+    ResetCmd := Wrk_ResetAlm,
+    Cond := Wrk_IOFaultCond,
+    Prev := Alm_IOFault);
+
+Alm_IntlkTrip := P_Alarm(
+    HasAlm := Cfg_HasIntlkTripAlm,
+    ResetReqd := Cfg_IntlkTripResetReqd,
+    ResetCmd := Wrk_ResetAlm,
+    Cond := Wrk_IntlkTripCond,
+    Prev := Alm_IntlkTrip);
+
+Alm_FailToStart := P_Alarm(
+    HasAlm := Cfg_HasFailToStartAlm,
+    ResetReqd := Cfg_FailToStartResetReqd,
+    ResetCmd := Wrk_ResetAlm,
+    Cond := Sts_FailToStart,
+    Prev := Alm_FailToStart);
+
+Alm_FailToStop := P_Alarm(
+    HasAlm := Cfg_HasFailToStopAlm,
+    ResetReqd := Cfg_FailToStopResetReqd,
+    ResetCmd := Wrk_ResetAlm,
+    Cond := Sts_FailToStop,
+    Prev := Alm_FailToStop);
+
+
+(* Values *)
+Val_SpeedRef := Wrk_SpeedRef;
+Val_OutDatalink := Wrk_DataLink;
+Val_LastFaultCode := Inp_LastFaultCode;
+
+IF Cfg_HasSpeedFdbk AND Cfg_UseSpeedFdbk THEN
+    Val_SpeedFdbk := P_ScaleIntToReal(
+        InRaw := Inp_SpeedFdbk,
+        MinRaw := Cfg_SpeedFdbkRawMin,
+        MaxRaw := Cfg_SpeedFdbkRawMax,
+        MinEU := Cfg_SpeedFdbkEUMin,
+        MaxEU := Cfg_SpeedFdbkEUMax);
+ELSE
+    IF Inp_Sim THEN
+        Val_SpeedFdbk := Val_SpeedRef;
+    ELSE
+        Val_SpeedFdbk := 0.0;
+    END_IF;
+END_IF;
+
+Val_InpDatalink := 0.0;
+
+IF Wrk_CmdStop THEN
+    Val_Cmd := 1;
+ELSIF Wrk_CmdFwdOnly THEN
+    Val_Cmd := 2;
+ELSIF Wrk_CmdRevOnly THEN
+    Val_Cmd := 3;
+ELSE
+    Val_Cmd := 0;
+END_IF;
+
+IF Wrk_RunFb THEN
+    IF Sts_Accelerating THEN
+        Val_Fdbk := 3;
+    ELSIF Sts_Decelerating THEN
+        Val_Fdbk := 4;
+    ELSIF Wrk_RunFbDir THEN
+        Val_Fdbk := 1;
+    ELSE
+        Val_Fdbk := 2;
+    END_IF;
+ELSE
+    Val_Fdbk := 0;
+END_IF;
+
+IF Sts_Stopping THEN
+    Val_Sts := 10;
+ELSIF Sts_StartingFwd THEN
+    Val_Sts := 5;
+ELSIF Sts_StartingRev THEN
+    Val_Sts := 6;
+ELSIF Sts_RunningFwd THEN
+    Val_Sts := 2;
+ELSIF Sts_RunningRev THEN
+    Val_Sts := 3;
+ELSE
+    Val_Sts := 1;
+END_IF;
+
+IF Wrk_ConfigError THEN
+    Val_Fault := 34;
+ELSIF Sts_IOFault THEN
+    Val_Fault := 32;
+ELSIF Sts_DriveFault THEN
+    Val_Fault := 18;
+ELSIF Sts_FailToStop THEN
+    Val_Fault := 17;
+ELSIF Sts_FailToStart THEN
+    Val_Fault := 16;
+ELSE
+    Val_Fault := 0;
+END_IF;
+
+
+(* Val_Notify *)
+Val_Notify := 0;
+
+IF Sts_RdyReset THEN
+    Val_Notify := Val_Notify + 1;
+END_IF;
+IF Alm_FailToStart THEN
+    Val_Notify := Val_Notify + 2;
+END_IF;
+IF Alm_FailToStop THEN
+    Val_Notify := Val_Notify + 4;
+END_IF;
+IF Alm_DriveFault THEN
+    Val_Notify := Val_Notify + 8;
+END_IF;
+IF Alm_IOFault THEN
+    Val_Notify := Val_Notify + 16;
+END_IF;
+IF Alm_IntlkTrip THEN
+    Val_Notify := Val_Notify + 32;
+END_IF;
+
+
+(* Scaled outputs *)
+Out_SpeedRef := P_ScaleRealToInt(
+    InEU := Wrk_SpeedRef,
+    MinEU := Cfg_SpeedRef_MinEU,
+    MaxEU := Cfg_SpeedRef_MaxEU,
+    MinRaw := Cfg_SpeedRef_MinRaw,
+    MaxRaw := Cfg_SpeedRef_MaxRaw);
+
+IF Cfg_HasOutDatalink THEN
+    Out_DataLink := P_ScaleRealToInt(
+        InEU := Wrk_DataLink,
+        MinEU := Cfg_DataLink_MinEU,
+        MaxEU := Cfg_DataLink_MaxEU,
+        MinRaw := Cfg_DataLink_MinRaw,
+        MaxRaw := Cfg_DataLink_MaxRaw);
+ELSE
+    Out_DataLink := 0;
+END_IF;
+
+
+(* Statuses *)
+Sts_Prog := Wrk_ModeProg;
+Sts_Oper := NOT Wrk_ModeProg;
+
+Sts_NotReady := NOT Inp_Ready;
+
+Sts_Available :=
+    Sts_Prog
+    AND (NOT Wrk_NotRdy);
+
+Sts_RunningFwd :=
+    Wrk_RunFb
+    AND Wrk_RunFbDir;
+
+Sts_RunningRev :=
+    Wrk_RunFb
+    AND NOT Wrk_RunFbDir;
+
+Sts_StartingFwd :=
+    (NOT Wrk_HandMode)
+    AND Out_Run
+    AND Out_Fwd
+    AND NOT Out_Rev
+    AND NOT Wrk_RunFb
+    AND NOT Nrdy_Fail
+    AND NOT Sts_FailToStart
+    AND NOT Sts_FailToStop;
+
+Sts_StartingRev :=
+    (NOT Wrk_HandMode)
+    AND Out_Run
+    AND Out_Rev
+    AND NOT Out_Fwd
+    AND NOT Wrk_RunFb
+    AND NOT Nrdy_Fail
+    AND NOT Sts_FailToStart
+    AND NOT Sts_FailToStop;
+
+
+Sts_Stopping :=
+    (NOT Wrk_HandMode)
+    AND (NOT Out_Run)
+    AND Wrk_RunFb;
+
+Sts_Stopped :=
+    (NOT Wrk_HandMode)
+    AND (NOT Out_Run)
+    AND (NOT Wrk_RunFb);
+
+Sts_CommandDir := Out_Fwd AND NOT Out_Rev;
+Sts_BumplessActive := Wrk_BumplessHold;
+
+Sts_RdyReset :=
+    (Cfg_FailToStartResetReqd AND Alm_FailToStart AND NOT Sts_FailToStart)
+    OR
+    (Cfg_FailToStopResetReqd AND Alm_FailToStop AND NOT Sts_FailToStop)
+    OR
+    (Cfg_IntlkTripResetReqd AND Alm_IntlkTrip AND NOT Sts_IntlkTrip)
+    OR
+    (Cfg_DriveFaultResetReqd AND Alm_DriveFault)
+    OR
+    (Cfg_IOFaultResetReqd AND Alm_IOFault AND NOT Sts_IOFault)
+    OR
+    Sts_DriveFault;
+
+Wrk_PrevModeProg := Wrk_ModeProg;</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>a750d47c-e14b-41cb-a3f7-0865ccf99693</ObjectId>
+          </data>
+        </addData>
+      </pou>
+    </pous>
+  </types>
+  <instances>
+    <configurations />
+  </instances>
+  <addData>
+    <data name="http://www.3s-software.com/plcopenxml/projectstructure" handleUnknown="discard">
+      <ProjectStructure>
+        <Folder Name="Function Blocks">
+          <Object Name="P_VSD" ObjectId="a750d47c-e14b-41cb-a3f7-0865ccf99693" />
+        </Folder>
+      </ProjectStructure>
+    </data>
+  </addData>
+</project>

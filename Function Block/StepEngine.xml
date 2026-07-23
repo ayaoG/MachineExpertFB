@@ -1,0 +1,501 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<project xmlns="http://www.plcopen.org/xml/tc6_0200">
+  <fileHeader companyName="" productName="Machine Expert Logic Builder" productVersion="V19.2.3.0" creationDateTime="2026-07-24T10:02:02.2773838" />
+  <contentHeader name="Untitled4" version="0.0.0.0" modificationDateTime="2026-07-22T14:38:10.8560453" author="XHQ">
+    <coordinateInfo>
+      <fbd>
+        <scaling x="1" y="1" />
+      </fbd>
+      <ld>
+        <scaling x="1" y="1" />
+      </ld>
+      <sfc>
+        <scaling x="1" y="1" />
+      </sfc>
+    </coordinateInfo>
+    <addData>
+      <data name="http://www.3s-software.com/plcopenxml/projectinformation" handleUnknown="implementation">
+        <ProjectInformation>
+          <property name="Author" type="string">XHQ</property>
+          <property name="Company" type="string" />
+          <property name="Description" type="string" />
+          <property name="Project" type="string">SS1011D-2025187_IOCEedit20260711</property>
+          <property name="Title" type="string">Untitled4</property>
+          <property name="Version" type="version">0.0.0.0</property>
+        </ProjectInformation>
+      </data>
+    </addData>
+  </contentHeader>
+  <types>
+    <dataTypes />
+    <pous>
+      <pou name="StepEngine" pouType="functionBlock">
+        <interface>
+          <inputVars>
+            <variable name="Enable">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="TRUE" />
+              </initialValue>
+            </variable>
+            <variable name="Inp_Reset">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="Run">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="Cmd_Select">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="TRUE" />
+              </initialValue>
+            </variable>
+            <variable name="Cmd_Start">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="Cmd_Stop">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="Cmd_Reset">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="Inp_StepReq">
+              <type>
+                <INT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="Cfg_MaxStep">
+              <type>
+                <INT />
+              </type>
+              <initialValue>
+                <simpleValue value="32" />
+              </initialValue>
+            </variable>
+            <variable name="Cfg_StepTime">
+              <type>
+                <TIME />
+              </type>
+              <initialValue>
+                <simpleValue value="TIME#0ms" />
+              </initialValue>
+            </variable>
+            <variable name="Inp_FaultMsgNew">
+              <type>
+                <DINT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="Inp_FaultAction">
+              <type>
+                <DINT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="Inp_FaultLatch">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+          </inputVars>
+          <outputVars>
+            <variable name="Step">
+              <type>
+                <array>
+                  <dimension lower="0" upper="32" />
+                  <baseType>
+                    <BOOL />
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+            <variable name="StepNo">
+              <type>
+                <INT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="Active">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="StepTimeDn">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="StepTimeRun">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="StepET">
+              <type>
+                <TIME />
+              </type>
+              <initialValue>
+                <simpleValue value="TIME#0ms" />
+              </initialValue>
+            </variable>
+            <variable name="StepLT">
+              <type>
+                <TIME />
+              </type>
+            </variable>
+            <variable name="Faulted">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="FaultMsg">
+              <type>
+                <DINT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="FaultMsgLast">
+              <type>
+                <DINT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="StartCmd">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="StopCmd">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="ResetCmd">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+          </outputVars>
+          <localVars>
+            <variable name="i">
+              <type>
+                <INT />
+              </type>
+            </variable>
+            <variable name="MaxStepLim">
+              <type>
+                <INT />
+              </type>
+              <initialValue>
+                <simpleValue value="32" />
+              </initialValue>
+            </variable>
+            <variable name="PrevStepNo">
+              <type>
+                <INT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="StepChanged">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="PrevCmdStart">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="PrevCmdStop">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="PrevCmdReset">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="StartRise">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="StopRise">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="ResetRise">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+            </variable>
+            <variable name="tStep">
+              <type>
+                <derived name="TON" />
+              </type>
+            </variable>
+          </localVars>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">// ------------------------------------------------
+// Clamp max step
+// ------------------------------------------------
+MaxStepLim := Cfg_MaxStep;
+
+IF MaxStepLim &lt; 0 THEN
+    MaxStepLim := 0;
+ELSIF MaxStepLim &gt; 32 THEN
+    MaxStepLim := 32;
+END_IF;
+
+
+// ------------------------------------------------
+// Fault status from external logic
+// External logic owns latch / unlatch
+// ------------------------------------------------
+Faulted := (Inp_FaultAction &gt; 0) OR Inp_FaultLatch;
+
+
+// ------------------------------------------------
+// Master reset has highest priority
+// Clears FB-owned states only
+// ------------------------------------------------
+IF Inp_Reset THEN
+    StepNo := 0;
+
+    FaultMsgLast := FaultMsg;
+    FaultMsg := 0;
+
+    StartCmd := FALSE;
+    StopCmd := FALSE;
+    ResetCmd := FALSE;
+
+    StepChanged := TRUE;
+
+    // Swallow current command levels during reset
+    PrevCmdStart := Cmd_Start;
+    PrevCmdStop := Cmd_Stop;
+    PrevCmdReset := Cmd_Reset;
+
+    // Reset timer
+    tStep(
+        IN := FALSE,
+        PT := Cfg_StepTime
+    );
+
+ELSE
+    // ------------------------------------------------
+    // Rising edge detect
+    // ------------------------------------------------
+    StartRise := Cmd_Start AND NOT PrevCmdStart;
+    StopRise := Cmd_Stop AND NOT PrevCmdStop;
+    ResetRise := Cmd_Reset AND NOT PrevCmdReset;
+
+
+    // ------------------------------------------------
+    // Command latching
+    // ------------------------------------------------
+    IF StartRise THEN
+        StartCmd := TRUE;
+        StopCmd := FALSE;
+    END_IF;
+
+    IF StopRise THEN
+        StopCmd := TRUE;
+        StartCmd := FALSE;
+    END_IF;
+
+    IF ResetRise THEN
+        ResetCmd := TRUE;
+    END_IF;
+
+
+    // ------------------------------------------------
+    // Fault message update
+    // ------------------------------------------------
+    IF Faulted AND
+       (Inp_FaultMsgNew &lt;&gt; 0) AND
+       (Inp_FaultMsgNew &lt;&gt; FaultMsg) THEN
+        FaultMsgLast := FaultMsg;
+        FaultMsg := Inp_FaultMsgNew;
+    END_IF;
+
+
+    // ------------------------------------------------
+    // Step request handling
+    // ------------------------------------------------
+    IF Inp_StepReq &lt; 0 THEN
+        StepNo := 0;
+    ELSIF Inp_StepReq &gt; MaxStepLim THEN
+        StepNo := MaxStepLim;
+    ELSIF Inp_StepReq &lt;&gt; StepNo THEN
+        StepNo := Inp_StepReq;
+    END_IF;
+
+
+    // ------------------------------------------------
+    // Detect step change
+    // ------------------------------------------------
+    StepChanged := (StepNo &lt;&gt; PrevStepNo);
+
+
+    // ------------------------------------------------
+    // Step timer
+    // ------------------------------------------------
+    tStep(
+        IN := (StepNo &gt;= 1) AND (StepNo &lt;= MaxStepLim) AND (NOT StepChanged),
+        PT := Cfg_StepTime
+    );
+
+    // ------------------------------------------------
+    // Store previous command states
+    // ------------------------------------------------
+    PrevCmdStart := Cmd_Start;
+    PrevCmdStop := Cmd_Stop;
+    PrevCmdReset := Cmd_Reset;
+END_IF;
+
+
+// ------------------------------------------------
+// Step outputs
+// ------------------------------------------------
+FOR i := 0 TO 32 DO
+    Step[i] := (StepNo = i);
+END_FOR;
+
+
+// ------------------------------------------------
+// Active status
+// Step 0 = inactive
+// Step 1..32 = active
+// ------------------------------------------------
+Active := NOT Step[0];
+
+
+// ------------------------------------------------
+// Timer outputs
+// ------------------------------------------------
+StepTimeDn := tStep.Q;
+StepTimeRun := tStep.IN;
+StepET := tStep.ET;
+StepLT := tStep.PT-tStep.ET;
+
+// ------------------------------------------------
+// Store previous step
+// ------------------------------------------------
+PrevStepNo := StepNo;</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>ba955c21-0a6e-4c4b-b23a-f4afd163cbe7</ObjectId>
+          </data>
+        </addData>
+      </pou>
+    </pous>
+  </types>
+  <instances>
+    <configurations />
+  </instances>
+  <addData>
+    <data name="http://www.3s-software.com/plcopenxml/projectstructure" handleUnknown="discard">
+      <ProjectStructure>
+        <Folder Name="Function Blocks">
+          <Object Name="StepEngine" ObjectId="ba955c21-0a6e-4c4b-b23a-f4afd163cbe7" />
+        </Folder>
+      </ProjectStructure>
+    </data>
+  </addData>
+</project>
