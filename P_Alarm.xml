@@ -1,0 +1,104 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<project xmlns="http://www.plcopen.org/xml/tc6_0200">
+  <fileHeader companyName="" productName="Machine Expert Logic Builder" productVersion="V19.2.3.0" creationDateTime="2026-07-24T08:25:11.1311908" />
+  <contentHeader name="Untitled4" version="0.0.0.0" modificationDateTime="2026-07-22T14:38:10.8560453" author="XHQ">
+    <coordinateInfo>
+      <fbd>
+        <scaling x="1" y="1" />
+      </fbd>
+      <ld>
+        <scaling x="1" y="1" />
+      </ld>
+      <sfc>
+        <scaling x="1" y="1" />
+      </sfc>
+    </coordinateInfo>
+    <addData>
+      <data name="http://www.3s-software.com/plcopenxml/projectinformation" handleUnknown="implementation">
+        <ProjectInformation>
+          <property name="Author" type="string">XHQ</property>
+          <property name="Company" type="string" />
+          <property name="Description" type="string" />
+          <property name="Project" type="string">SS1011D-2025187_IOCEedit20260711</property>
+          <property name="Title" type="string">Untitled4</property>
+          <property name="Version" type="version">0.0.0.0</property>
+        </ProjectInformation>
+      </data>
+    </addData>
+  </contentHeader>
+  <types>
+    <dataTypes />
+    <pous>
+      <pou name="P_Alarm" pouType="function">
+        <interface>
+          <returnType>
+            <BOOL />
+          </returnType>
+          <inputVars>
+            <variable name="HasAlm">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="ResetReqd">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="ResetCmd">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Cond">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Prev">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+          </inputVars>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">IF NOT HasAlm THEN
+    P_Alarm := FALSE;
+
+ELSIF ResetReqd THEN
+    IF ResetCmd THEN
+        P_Alarm := FALSE;
+    ELSIF Cond THEN
+        P_Alarm := TRUE;
+    ELSE
+        P_Alarm := Prev;
+    END_IF;
+
+ELSE
+    P_Alarm := Cond;
+END_IF;</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>e9735780-15d8-40f8-bad2-3f3debb71cdf</ObjectId>
+          </data>
+        </addData>
+      </pou>
+    </pous>
+  </types>
+  <instances>
+    <configurations />
+  </instances>
+  <addData>
+    <data name="http://www.3s-software.com/plcopenxml/projectstructure" handleUnknown="discard">
+      <ProjectStructure>
+        <Folder Name="Function">
+          <Object Name="P_Alarm" ObjectId="e9735780-15d8-40f8-bad2-3f3debb71cdf" />
+        </Folder>
+      </ProjectStructure>
+    </data>
+  </addData>
+</project>
