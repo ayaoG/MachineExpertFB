@@ -1459,11 +1459,7 @@ IF Cfg_HasSpeedFdbk AND Cfg_UseSpeedFdbk THEN
         MinEU := Cfg_SpeedFdbkEUMin,
         MaxEU := Cfg_SpeedFdbkEUMax);
 ELSE
-    IF Inp_Sim THEN
-        Val_SpeedFdbk := Val_SpeedRef;
-    ELSE
-        Val_SpeedFdbk := 0.0;
-    END_IF;
+    Val_SpeedFdbk := Val_SpeedRef;
 END_IF;
 
 Val_InpDatalink := 0.0;
