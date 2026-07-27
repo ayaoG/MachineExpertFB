@@ -375,7 +375,7 @@
                 <DINT />
               </type>
               <documentation>
-                <xhtml xmlns="http://www.w3.org/1999/xhtml"> 0=Off, 1=On, 2=PulseOff, 3=PulseOn, 4=PulseCont, 5=TurningOn, 6=TurningOff</xhtml>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> 0=Off, 1=On, 2=PulseOff, 3=PulseOn, 4=PulseCont, 5=TurningOff, 6=TurningOn</xhtml>
               </documentation>
             </variable>
             <variable name="Val_State">
@@ -1275,7 +1275,9 @@ END_IF;
 // ================================================
 // Val_Sts enumeration
 // 0=Off, 1=On, 2=PulseOff, 3=PulseOn, 4=PulseCont,
-// 5=TurningOn, 6=TurningOff
+// 5=TurningOff, 6=TurningOn
+// Derived from Wrk_State (not raw Wrk_CmdOn/Off) so a trip that
+// forces Sts_Out false is reported as Off, not "turning on".
 // ================================================
 IF Wrk_HandMode THEN
     IF Val_Fdbk = 2 THEN
@@ -1289,10 +1291,10 @@ ELSIF Wrk_PulseActive AND NOT Wrk_PulseOut THEN
     Val_Sts := 2;
 ELSIF Wrk_PulseActive AND Wrk_PulseOut THEN
     Val_Sts := 3;
-ELSIF Wrk_CmdOff AND Sts_Out THEN
-    Val_Sts := 5;
-ELSIF Wrk_CmdOn AND NOT Sts_Out THEN
-    Val_Sts := 6;
+ELSIF Wrk_State = 3 THEN
+    Val_Sts := 5;   // Genuine off-delay in progress (not just a trip forcing Sts_Out false)
+ELSIF Wrk_State = 2 THEN
+    Val_Sts := 6;   // Genuine on-delay in progress
 ELSIF Sts_Out THEN
     Val_Sts := 1;
 ELSE
