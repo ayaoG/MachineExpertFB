@@ -644,6 +644,29 @@
                 <BOOL />
               </type>
             </variable>
+            <variable name="Wrk_PrevCmdOn">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> --- On/Off command edge detection (momentary -&gt; latch) ---</xhtml>
+              </documentation>
+            </variable>
+            <variable name="Wrk_PrevCmdOff">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Wrk_CmdOnEdge">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Wrk_CmdOffEdge">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
             <variable name="Wrk_PrevOnPulse">
               <type>
                 <BOOL />
@@ -836,8 +859,23 @@ ELSE
     Wrk_SrcCmdReset     := OCmd_Reset;
 END_IF;
 
-Wrk_CmdOn    := Wrk_SrcCmdOn;
-Wrk_CmdOff   := Wrk_SrcCmdOff;
+// On/Off commands are momentary (edge-triggered): a rising edge on
+// Cmd_On sets Wrk_CmdOn and holds it until a rising edge on Cmd_Off
+// resets it (and vice versa) - no need to hold the pushbutton.
+Wrk_CmdOnEdge  := Wrk_SrcCmdOn  AND NOT Wrk_PrevCmdOn;
+Wrk_PrevCmdOn  := Wrk_SrcCmdOn;
+
+Wrk_CmdOffEdge := Wrk_SrcCmdOff AND NOT Wrk_PrevCmdOff;
+Wrk_PrevCmdOff := Wrk_SrcCmdOff;
+
+IF Wrk_CmdOnEdge THEN
+    Wrk_CmdOn  := TRUE;
+    Wrk_CmdOff := FALSE;
+ELSIF Wrk_CmdOffEdge THEN
+    Wrk_CmdOn  := FALSE;
+    Wrk_CmdOff := TRUE;
+END_IF;
+
 Wrk_CmdReset := Wrk_SrcCmdReset;
 
 
@@ -946,7 +984,7 @@ Sts_IOFault := Wrk_IOFaultCond;
 // ================================================
 // Interlock trip condition
 // ================================================
-Wrk_IntlkTripCond := (NOT Inp_IntlkOK) AND Sts_Out;
+Wrk_IntlkTripCond := NOT Inp_IntlkOK;
 Sts_IntlkTrip := Wrk_IntlkTripCond;
 
 
@@ -1025,8 +1063,8 @@ IF NOT Cfg_HasPulse OR Sts_NotRdy THEN
     Wrk_PulseOut := FALSE;
     Wrk_ContPulse := FALSE;
 ELSE
-    // Any on/off command cancels pulse (unless CompletePulse and mid-single-pulse)
-    IF Wrk_CmdOn OR Wrk_CmdOff THEN
+    // Any new on/off command cancels pulse (unless CompletePulse and mid-single-pulse)
+    IF Wrk_CmdOnEdge OR Wrk_CmdOffEdge THEN
         IF NOT (Cfg_CompletePulse AND Wrk_PulseActive AND NOT Wrk_ContPulse) THEN
             Wrk_PulseActive := FALSE;
             Wrk_PulseOut := FALSE;
