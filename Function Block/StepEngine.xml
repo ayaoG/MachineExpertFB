@@ -88,6 +88,17 @@
                 <simpleValue value="FALSE" />
               </initialValue>
             </variable>
+            <variable name="Cmd_Hold">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Pauses the step timer while TRUE</xhtml>
+              </documentation>
+            </variable>
             <variable name="Inp_StepReq">
               <type>
                 <INT />
@@ -110,6 +121,57 @@
               </type>
               <initialValue>
                 <simpleValue value="TIME#0ms" />
+              </initialValue>
+            </variable>
+            <variable name="Cfg_StandbyStepNoMin">
+              <type>
+                <INT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> --- Val_Sts step-range configuration ---</xhtml>
+              </documentation>
+            </variable>
+            <variable name="Cfg_StandbyStepNoMax">
+              <type>
+                <INT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="Cfg_RunningStepNoMin">
+              <type>
+                <INT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="Cfg_RunningStepNoMax">
+              <type>
+                <INT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="Cfg_FaultedStepNoMin">
+              <type>
+                <INT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="Cfg_FaultedStepNoMax">
+              <type>
+                <INT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
               </initialValue>
             </variable>
             <variable name="Inp_FaultMsgNew">
@@ -135,6 +197,17 @@
               <initialValue>
                 <simpleValue value="FALSE" />
               </initialValue>
+            </variable>
+            <variable name="DevicesInManual">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Externally triggered: TRUE while any associated device is in manual</xhtml>
+              </documentation>
             </variable>
           </inputVars>
           <outputVars>
@@ -163,6 +236,39 @@
               <initialValue>
                 <simpleValue value="FALSE" />
               </initialValue>
+            </variable>
+            <variable name="Standby">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> TRUE while StepNo is within Cfg_StandbyStepNoMin..Cfg_StandbyStepNoMax</xhtml>
+              </documentation>
+            </variable>
+            <variable name="Running">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> TRUE while StepNo is within Cfg_RunningStepNoMin..Cfg_RunningStepNoMax</xhtml>
+              </documentation>
+            </variable>
+            <variable name="FaultedStep">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="FALSE" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> TRUE while StepNo is within Cfg_FaultedStepNoMin..Cfg_FaultedStepNoMax</xhtml>
+              </documentation>
             </variable>
             <variable name="StepTimeDn">
               <type>
@@ -240,6 +346,17 @@
               <initialValue>
                 <simpleValue value="FALSE" />
               </initialValue>
+            </variable>
+            <variable name="Val_Sts">
+              <type>
+                <DINT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> 0=Idle, 1=Active, 2=StepNo1, 3=Standby, 4=Running, 5=Hold, 6=DevicesInManual, 7=FaultedStep</xhtml>
+              </documentation>
             </variable>
           </outputVars>
           <localVars>
@@ -435,7 +552,7 @@ ELSE
     // Step timer
     // ------------------------------------------------
     tStep(
-        IN := (StepNo &gt;= 1) AND (StepNo &lt;= MaxStepLim) AND (NOT StepChanged),
+        IN := (StepNo &gt;= 1) AND (StepNo &lt;= MaxStepLim) AND (NOT StepChanged) AND (NOT Cmd_Hold),
         PT := Cfg_StepTime
     );
 
@@ -471,6 +588,39 @@ StepTimeDn := tStep.Q;
 StepTimeRun := tStep.IN;
 StepET := tStep.ET;
 StepLT := tStep.PT-tStep.ET;
+
+
+// ------------------------------------------------
+// Step-range status outputs
+// ------------------------------------------------
+Standby := (StepNo &gt;= Cfg_StandbyStepNoMin) AND (StepNo &lt;= Cfg_StandbyStepNoMax);
+Running := (StepNo &gt;= Cfg_RunningStepNoMin) AND (StepNo &lt;= Cfg_RunningStepNoMax);
+FaultedStep := (StepNo &gt;= Cfg_FaultedStepNoMin) AND (StepNo &lt;= Cfg_FaultedStepNoMax);
+
+
+// ------------------------------------------------
+// Val_Sts enumeration (highest priority first)
+// 0=Idle, 1=Active, 2=StepNo1, 3=Standby, 4=Running,
+// 5=Hold, 6=DevicesInManual, 7=FaultedStep
+// ------------------------------------------------
+IF FaultedStep THEN
+    Val_Sts := 7;
+ELSIF DevicesInManual THEN
+    Val_Sts := 6;
+ELSIF Cmd_Hold THEN
+    Val_Sts := 5;
+ELSIF Running THEN
+    Val_Sts := 4;
+ELSIF Standby THEN
+    Val_Sts := 3;
+ELSIF StepNo = 1 THEN
+    Val_Sts := 2;
+ELSIF Active THEN
+    Val_Sts := 1;
+ELSE
+    Val_Sts := 0;
+END_IF;
+
 
 // ------------------------------------------------
 // Store previous step
